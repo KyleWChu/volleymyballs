@@ -17,7 +17,7 @@
   #plate b { font-size: 26px; line-height: 1; min-width: 44px; padding: 6px 4px; text-align: center; border-radius: 6px } #us { background: #a8271e } #them { background: #1d5fb8 }
   #plate i { width: 9px; height: 9px; border-radius: 50%; background: #f2b84b } #plate i[hidden] { display: block; visibility: hidden }
   #say { position: fixed; bottom: 44px; width: 100%; text-align: center; font-size: 22px; font-weight: 650; pointer-events: none; text-shadow: 0 1px 5px #000, 0 0 2px #000 }
-  #say.high { bottom: 178px }
+  #say.high { bottom: auto; top: 160px }
   #pointer { position: fixed; left: -20px; top: -20px; pointer-events: none } #pointer.off { display: none } #pointer path { fill: #f2b84b; stroke: #000; stroke-width: 1.5 }
   #call { position: fixed; top: 11%; width: 100%; text-align: center; pointer-events: none; text-shadow: 0 2px 6px #000b; opacity: 0; transition: opacity .25s }
   #call.on { opacity: 1; transition: none }
@@ -60,7 +60,7 @@
   @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
   @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
 </style>
-  <script type="module" crossorigin src="./assets/index-CyAhsKu7.js"></script>
+  <script type="module" crossorigin src="./assets/index-D3iHrZzY.js"></script>
 </head>
 <body>
 <div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
@@ -103,7 +103,7 @@
   <div><kbd>B</kbd><span>Watch demo</span></div>
   <div><kbd>M</kbd><span>Timing bar</span></div>
   <div><kbd>C</kbd><span>Set path preview</span></div>
-  <div><kbd>L</kbd><span>Spot and jump aids</span></div>
+  <div><kbd>L</kbd><span id="laid">Spot and jump aids</span></div>
   <div><kbd>G</kbd><span>Graphics: full, fast</span></div>
   <div><kbd>H</kbd><span>Hide controls</span></div>
   <div><kbd>Esc</kbd><span>Pause</span></div>
