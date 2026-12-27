@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Volleyball prototype</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { background: #15191d; color: #eef1f3; font: 15px/1.45 system-ui, sans-serif; overflow: hidden; user-select: none }
+  canvas { position: fixed; inset: 0; display: block }
+  #top { position: fixed; top: 16px; left: 20px; right: 20px; display: flex; justify-content: space-between; pointer-events: none; text-shadow: 0 1px 3px #000a }
+  #title { font-size: 20px; font-weight: 650 } #goal { opacity: .85 }
+  #score { text-align: right; font-variant-numeric: tabular-nums } #score b { font-size: 20px }
+  #match { position: fixed; top: 14px; width: 100%; display: flex; justify-content: center; pointer-events: none } #match[hidden], #score[hidden] { display: none }
+  #plate { display: flex; align-items: center; gap: 12px; padding: 5px 16px; background: #14181ce0; border-radius: 9px; font-size: 16px; font-variant-numeric: tabular-nums }
+  #plate b { font-size: 26px; line-height: 1; min-width: 44px; padding: 6px 4px; text-align: center; border-radius: 6px } #us { background: #a8271e } #them { background: #1d5fb8 }
+  #plate i { width: 9px; height: 9px; border-radius: 50%; background: #f2b84b } #plate i[hidden] { display: block; visibility: hidden }
+  #say { position: fixed; bottom: 44px; width: 100%; text-align: center; font-size: 22px; font-weight: 650; pointer-events: none; text-shadow: 0 1px 5px #000, 0 0 2px #000 }
+  #say.high { bottom: 178px }
+  #pointer { position: fixed; left: -20px; top: -20px; pointer-events: none } #pointer.off { display: none } #pointer path { fill: #f2b84b; stroke: #000; stroke-width: 1.5 }
+  #call { position: fixed; top: 11%; width: 100%; text-align: center; pointer-events: none; text-shadow: 0 2px 6px #000b; opacity: 0; transition: opacity .25s }
+  #call.on { opacity: 1; transition: none }
+  #word { font-size: 34px; font-weight: 700 } #detail { font-size: 17px; font-variant-numeric: tabular-nums }
+  .good { color: #8fe3a5 } .ok { color: #ffd67a } .bad { color: #ff9a8a }
+  #foot { position: fixed; bottom: 14px; left: 20px; opacity: .8; font-size: 13px; white-space: pre; pointer-events: none; text-shadow: 0 1px 3px #000 }
+  #menu { position: fixed; inset: 0; display: grid; place-items: center; background: #0d1013b8; overflow: auto; padding: 16px 16px 16px 288px }
+  #menu[hidden] { display: none }
+  #panel { width: min(560px, 100%); background: #20262b; border-radius: 10px; padding: 26px 28px }
+  h1 { font-size: 24px; margin-bottom: 14px }
+  #panel h2 { font-size: 14px; font-weight: 600; margin-bottom: 6px } .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-bottom: 16px }
+  #meter { position: fixed; top: calc(50% - 105px); left: 50%; display: flex; align-items: center; gap: 14px; pointer-events: none; transition: opacity .2s }
+  .past { opacity: .8 } #meter.off, #power.off, #height.off, #cue.off, #radar.off { opacity: 0 }
+  #radar { position: fixed; bottom: 48px; width: 160px; margin-left: -80px; text-align: center; pointer-events: none; font-size: 18px; text-shadow: 0 1px 5px #000 } #radar svg { display: block; margin: 0 auto 2px; fill: #0b0e11b0; stroke: #fff9; stroke-width: 2 }
+  #rlast { font-size: 14px }
+  #rreach { fill: #ffffff1c } #rball { stroke: #000; stroke-width: 1.5; fill: currentColor }
+  #cue { position: fixed; bottom: 26px; width: 260px; margin-left: -130px; text-align: center; pointer-events: none; font-size: 22px; text-shadow: 0 1px 5px #000 } #cue svg { display: block; margin: 0 auto -8px } #cuedot { fill: #7fe39a40; stroke: #7fe39a; stroke-width: 4 } #cuering { fill: none; stroke: #fff; stroke-width: 3.5 }
+  #height { position: fixed; top: calc(50% - 105px); width: 16px; height: 210px; pointer-events: none; transition: opacity .2s; text-shadow: 0 1px 4px #000 }
+  #hbar { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; background: #0b0e11d0; box-shadow: 0 0 0 2px #fffc } #hfill { position: absolute; left: 0; right: 0; bottom: 0; background: #7db8e8 }
+  #hread { position: absolute; right: 28px; transform: translateY(50%); text-align: right; white-space: nowrap; font-size: 14px } #hval { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums }
+  #hnet { position: absolute; left: -5px; right: -5px; height: 3px; margin-bottom: -1.5px; background: #fff; box-shadow: 0 0 0 1px #000 } #hnet span { position: absolute; right: 33px; top: -10px; font-size: 14px }
+  #last { position: fixed; top: calc(50% + 122px); width: 230px; margin-left: -115px; padding: 9px 12px; text-align: center; background: #14181cd9; border-radius: 9px; font-size: 14px; pointer-events: none; font-variant-numeric: tabular-nums } #last[hidden] { display: none } #lkind { opacity: .85 } #lout { display: block; font-size: 19px } #lout:empty { display: none }
+  #power { position: fixed; top: calc(50% - 105px); display: flex; align-items: center; gap: 14px; pointer-events: none; transition: opacity .2s; text-align: right; text-shadow: 0 1px 4px #000 }
+  #pbar { position: relative; width: 16px; height: 210px; border-radius: 8px; overflow: hidden; background: #0b0e11d0; box-shadow: 0 0 0 2px #fffc } #pbar i { position: absolute; left: 0; right: 0 }
+  #pfill { bottom: 0; background: #f2b84b } #pneed { height: 5px; margin-bottom: -2.5px; background: #fff; box-shadow: 0 0 0 1.5px #000 } #ppct { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums } #pread span { font-size: 14px }
+  #bar { position: relative; width: 16px; height: 210px; border-radius: 8px; overflow: hidden; background: #0b0e11d0; box-shadow: 0 0 0 2px #fffc }
+  #bar i { position: absolute; left: 0; right: 0 } #fill { bottom: 0; background: #ffffffc0 } #zone { background: #3fcf6e } #ideal { height: 2px; margin-bottom: -1px; background: #fff; z-index: 1 }
+  #needle { height: 5px; margin-bottom: -2.5px; background: #fff; box-shadow: 0 0 0 1.5px #000; z-index: 2 }
+  #read { text-shadow: 0 1px 4px #000 } #pct { display: block; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums } #ms { font-size: 16px; font-weight: 600 }
+  button { font: inherit; font-weight: 600; color: inherit; background: #323b42; border: 2px solid transparent; border-radius: 7px; padding: 10px; cursor: pointer }
+  button:hover { background: #3d4850 } button:disabled { opacity: .6; cursor: default } button:focus-visible { outline: 2px solid #fff }
+  button[aria-pressed=true] { border-color: #f2b84b }
+  #play { width: 100%; background: #f2b84b; color: #1b1505; margin-top: 18px; font-size: 17px } #play:hover { background: #ffc961 }
+  #keys { position: fixed; left: 20px; top: 84px; width: 252px; padding: 12px; background: #14181cd9; border-radius: 9px; font-size: 14px; pointer-events: none }
+  #keys[hidden] { display: none }
+  #keys h2 { font-size: 15px; margin: 0 6px 6px } #keys h3 { font-size: 13px; font-weight: 600; color: #f2b84b; margin: 9px 6px 3px }
+  #keys div { display: flex; gap: 10px; align-items: center; padding: 2px 6px; border-radius: 5px }
+  #keys div.on { background: #f2b84b; color: #1b1505 } #keys div.on kbd { background: #fff6; color: inherit }
+  kbd { font: 600 12px system-ui, sans-serif; background: #39434b; border-radius: 4px; padding: 2px 6px; min-width: 70px; text-align: center }
+  @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
+  @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
+</style>
+  <script type="module" crossorigin src="./assets/index-CyAhsKu7.js"></script>
+</head>
+<body>
+<div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
+<div id="match" hidden><div id="plate"><i id="usdot"></i><span>You</span><b id="us">0</b><b id="them">0</b><span>CPU</span><i id="themdot"></i></div></div>
+<div id="say" role="status"></div><div id="pointer" class="off" aria-hidden="true"><svg viewBox="-20 -20 40 40" width="40" height="40"><path d="M16 0L-10 -12L-4 0L-10 12Z"/></svg></div>
+<div id="call" role="status"><div id="word"></div><div id="detail"></div></div>
+<div id="radar" class="off"><div id="rlast" hidden>Last spike</div><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle id="rreach" cx="60" cy="60" r="26"/><path d="M54 60h12M60 54v12"/><circle id="rball" r="7"/></svg><b id="rword"></b></div>
+<div id="cue" class="off"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle id="cuedot" cx="60" cy="60" r="20"/><circle id="cuering" cx="60" cy="60" r="50"/></svg><b id="cueword"></b></div>
+<div id="height" class="off"><div id="hbar"><i id="hfill"></i></div><div id="hread"><b id="hval"></b><span>set height</span></div><div id="hnet"><span>net</span></div></div>
+<div id="power" class="off"><div id="pread"><b id="ppct"></b><span>power</span></div><div id="pbar"><i id="pfill"></i><i id="pneed"></i></div></div>
+<div id="meter" class="off"><div id="bar"><i id="fill"></i><i id="zone"></i><i id="ideal"></i><i id="needle"></i></div><div id="read"><b id="pct"></b><span id="ms"></span></div></div>
+<div id="last" hidden><div id="lkind"></div><b id="lout"></b><div id="llines"></div></div>
+<div id="foot"></div>
+<div id="menu"><div id="panel">
+  <h1 id="headline">Volleymyballs</h1>
+  <h2>2v2 match against the CPU</h2><div id="levels" class="row"></div>
+  <h2>Practice drills</h2><div id="drills" class="row"></div>
+  <h2>View</h2><div id="views" class="row"></div>
+  <button id="play">Play</button>
+</div></div>
+<aside id="keys" aria-label="Controls">
+  <h2>Controls</h2>
+  <div data-k="move"><kbd>W A S D</kbd><span>Move</span></div>
+  <div data-k="sprint"><kbd>Shift</kbd><span>Sprint (jump higher)</span></div>
+  <div data-k="jump"><kbd>Space</kbd><span>Jump; block at net</span></div>
+  <div data-k="aim"><kbd>Mouse</kbd><span>Aim passes, spikes</span></div>
+  <h3>Ground: hold, release</h3>
+  <div data-k="pass"><kbd>Left click</kbd><span>Pass; dive on the run</span></div>
+  <div data-k="set"><kbd>F</kbd><span>Set (or right click)</span></div>
+  <div data-k="setdir"><kbd>F + WASD</kbd><span>Aim the set</span></div>
+  <h3>Air: hold, release</h3>
+  <div data-k="spike"><kbd>Left click</kbd><span>Spike</span></div>
+  <div data-k="tip"><kbd>F</kbd><span>Tip (or right click)</span></div>
+  <h3>Options</h3>
+  <div><kbd>V</kbd><span>Change view</span></div>
+  <div><kbd>- +</kbd><span>Look speed</span></div>
+  <div><kbd>Q E</kbd><span>Set lower, higher</span></div>
+  <div><kbd>1 to 5</kbd><span>Drills, match</span></div>
+  <div><kbd>T</kbd><span>Half speed</span></div>
+  <div><kbd>B</kbd><span>Watch demo</span></div>
+  <div><kbd>M</kbd><span>Timing bar</span></div>
+  <div><kbd>C</kbd><span>Set path preview</span></div>
+  <div><kbd>L</kbd><span>Spot and jump aids</span></div>
+  <div><kbd>G</kbd><span>Graphics: full, fast</span></div>
+  <div><kbd>H</kbd><span>Hide controls</span></div>
+  <div><kbd>Esc</kbd><span>Pause</span></div>
+</aside>
+</body>
+</html>
