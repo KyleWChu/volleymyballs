@@ -35,7 +35,7 @@
   #share { display: flex; align-items: center; gap: 14px } #bigcode { font-size: 38px; letter-spacing: 5px; line-height: 1; user-select: text } #share button { flex: 1 }
   #seats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #seats h3 { font-size: 14px; font-weight: 600 } #seats button { text-align: left; min-height: 56px; line-height: 1.25 } #seats button:disabled { opacity: 1 } #seats button:disabled:hover { background: #323b42 } #seats button.held { background: #5a4a1e; border-color: #ffd67a } #teamhead { display: flex; justify-content: space-between; align-items: end; margin-bottom: 6px } #teamhead button { padding: 5px 12px; font-size: 14px } #teamhead [hidden], #lockrow[hidden] { display: none } #seathint { margin-top: 8px; font-size: 14px }
   #seats span { display: block; font-size: 13px; font-weight: 400; opacity: .85 }
-  #lobbyend { margin-top: auto; display: grid; gap: 8px } #begin { background: #f2b84b; color: #1b1505; font-size: 17px } #begin:hover { background: #ffc961 } #begin[hidden] { display: none } #pausenote:empty { display: none } #pausenote { margin: -8px 0 16px }
+  #lobbyend { margin-top: auto; display: grid; gap: 8px } #begin { background: #f2b84b; color: #1b1505; font-size: 17px } #begin:hover { background: #ffc961 } #begin[hidden] { display: none } #pausenote:empty, #report[hidden] { display: none } #report { width: 100%; margin-top: 12px } #pausenote { white-space: pre-line } #pausenote { margin: -8px 0 16px }
   body.online .solo { display: none !important }
   #home h2, #lobby h2 { font-size: 14px; font-weight: 600; margin-bottom: 6px } .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px }
   #meter { position: fixed; top: calc(50% - 105px); left: 50%; display: flex; align-items: center; gap: 14px; pointer-events: none; transition: opacity .2s }
@@ -72,7 +72,7 @@
   @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
   @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
 </style>
-  <script type="module" crossorigin src="./assets/index-fXbd-O37.js"></script>
+  <script type="module" crossorigin src="./assets/index-lFn5MWIv.js"></script>
 </head>
 <body>
 <div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
@@ -111,6 +111,7 @@
   <h1 id="headline">Paused</h1><p id="pausenote"></p>
   <button id="resume">Resume</button>
   <div class="row"><button id="restart">Start over</button><button id="gohome">Home</button></div>
+  <button id="report" hidden>Copy connection report</button>
 </div></div>
 <aside id="keys" aria-label="Controls">
   <h2>Controls</h2>
