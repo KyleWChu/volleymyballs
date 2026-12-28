@@ -31,6 +31,7 @@
   #balltip { font-weight: 400; margin-left: 6px } #courts button { padding: 0 0 9px; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center } #courts img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 7px; background: #323b42 } #courts span { display: block; font-size: 13px; font-weight: 400; padding: 0 6px; line-height: 1.3 }
   #balls { grid-auto-flow: row !important; grid-template-columns: repeat(8, 1fr); gap: 6px !important } #balls button { padding: 6px 0 5px; font-size: 13px } #balls canvas { position: static; width: 42px; height: 42px; margin: 0 auto 3px }
   input { font: inherit; font-weight: 600; color: inherit; background: #0f1417; border: 2px solid #56636d; border-radius: 7px; padding: 9px 10px; min-width: 0; width: 100%; user-select: text } input:focus-visible { outline: 2px solid #fff } input::placeholder { color: #a9b4bc; font-weight: 400 }
+  .pair { display: grid; grid-template-columns: 5fr 3fr; gap: 16px } .pair button { white-space: nowrap; font-size: 14px; padding-inline: 4px } .pair.even { grid-template-columns: 1fr 1fr }
   #online { display: grid; grid-template-columns: 1.1fr 1.2fr 1fr .7fr; gap: 8px } #code { text-transform: uppercase } #netmsg:empty, #lobbynote:empty { display: none } #netmsg, #lobbynote { margin-top: 8px; color: #ffd67a }
   #share { display: flex; align-items: center; gap: 14px } #bigcode { font-size: 38px; letter-spacing: 5px; line-height: 1; user-select: text } #share button { flex: 1 }
   #seats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #seats h3 { font-size: 14px; font-weight: 600 } #seats button { text-align: left; min-height: 56px; line-height: 1.25 } #seats button:disabled { opacity: 1 } #seats button:disabled:hover { background: #323b42 } #seats button.held { background: #5a4a1e; border-color: #ffd67a } #teamhead { display: flex; justify-content: space-between; align-items: end; margin-bottom: 6px } #teamhead button { padding: 5px 12px; font-size: 14px } #teamhead [hidden], #lockrow[hidden] { display: none } #seathint { margin-top: 8px; font-size: 14px }
@@ -41,7 +42,8 @@
   #meter { position: fixed; top: calc(50% - 105px); left: 50%; display: flex; align-items: center; gap: 14px; pointer-events: none; transition: opacity .2s }
   .past { opacity: .8 } #meter.off, #power.off, #height.off, #cue.off, #radar.off { opacity: 0 }
   #radar { position: fixed; bottom: 48px; width: 160px; margin-left: -80px; text-align: center; pointer-events: none; font-size: 18px; text-shadow: 0 1px 5px #000 } #radar svg { display: block; margin: 0 auto 2px; fill: #0b0e11b0; stroke: #fff9; stroke-width: 2 }
-  #rlast { font-size: 14px }
+  #rlast, #rhelp { font-size: 14px }
+  #radar #rghost { fill: none; stroke: #fff; stroke-width: 2 } #radar #rline { stroke: #ffffffb0; stroke-width: 1.5; stroke-dasharray: 3 3 }
   #rreach { fill: #ffffff1c } #rball { stroke: #000; stroke-width: 1.5; fill: currentColor }
   #cue { position: fixed; bottom: 26px; width: 260px; margin-left: -130px; text-align: center; pointer-events: none; font-size: 22px; text-shadow: 0 1px 5px #000 } #cue svg { display: block; margin: 0 auto -8px } #cuedot { fill: #7fe39a40; stroke: #7fe39a; stroke-width: 4 } #cuering { fill: none; stroke: #fff; stroke-width: 3.5 }
   #height { position: fixed; top: calc(50% - 105px); width: 16px; height: 210px; pointer-events: none; transition: opacity .2s; text-shadow: 0 1px 4px #000 }
@@ -72,14 +74,14 @@
   @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
   @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
 </style>
-  <script type="module" crossorigin src="./assets/index-Btrp63_9.js"></script>
+  <script type="module" crossorigin src="./assets/index-C_ymjwBH.js"></script>
 </head>
 <body>
 <div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
 <div id="match" hidden><div id="plate"><i id="usdot"></i><span id="usname">You</span><b id="us">0</b><b id="them">0</b><span id="themname">CPU</span><i id="themdot"></i></div></div>
 <div id="say" role="status"></div><div id="pointer" class="off" aria-hidden="true"><svg viewBox="-20 -20 40 40" width="40" height="40"><path d="M16 0L-10 -12L-4 0L-10 12Z"/></svg></div>
 <div id="call" role="status"><div id="word"></div><div id="detail"></div></div>
-<div id="radar" class="off"><div id="rlast" hidden>Last spike</div><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle id="rreach" cx="60" cy="60" r="26"/><path d="M54 60h12M60 54v12"/><circle id="rball" r="7"/></svg><b id="rword"></b></div>
+<div id="radar" class="off"><div id="rlast" hidden>Last spike</div><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle id="rreach" cx="60" cy="60" r="26"/><path d="M54 60h12M60 54v12"/><path id="rline"/><circle id="rghost" r="6"/><circle id="rball" r="7"/></svg><b id="rword"></b><div id="rhelp"></div></div>
 <div id="cue" class="off"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle id="cuedot" cx="60" cy="60" r="20"/><circle id="cuering" cx="60" cy="60" r="50"/></svg><b id="cueword"></b></div>
 <div id="height" class="off"><div id="hbar"><i id="hfill"></i></div><div id="hread"><b id="hval"></b><span>set height</span></div><div id="hnet"><span>net</span></div></div>
 <div id="power" class="off"><div id="pread"><b id="ppct"></b><span>power</span></div><div id="pbar"><i id="pfill"></i><i id="pneed"></i></div></div>
@@ -96,14 +98,14 @@
   <section><h2>Practice drills</h2><div id="drills" class="row"></div></section>
   <section><h2>Court</h2><div id="courts" class="row"></div></section>
   <section><h2>Ball <span id="balltip"></span></h2><div id="balls" class="row"></div></section>
-  <section><h2>View</h2><div id="views" class="row"></div></section>
+  <section class="pair"><div><h2>View</h2><div id="views" class="row"></div></div><div><h2>Contact</h2><div id="ease" class="row"><button data-e="0">Normal</button><button data-e="1">Easy</button></div></div></section>
   <button id="play">Play</button>
 </main>
 <section id="lobby" aria-label="Online game" hidden>
   <h1 id="lobbytitle">Online game</h1>
   <div><h2>Friends can join with this code or link</h2><div id="share"><b id="bigcode"></b><button id="copy">Copy link</button></div></div>
   <div><div id="teamhead"><h2>Teams</h2><button id="shuffle">Shuffle teams</button></div><div id="seats"></div><p id="seathint"></p><p id="lobbynote" role="status"></p></div>
-  <div id="lockrow"><h2>Who can change teams</h2><div id="locks" class="row"><button data-f="1">Everyone</button><button data-f="0">Only me</button></div></div>
+  <div class="pair even"><div><h2>Contact, for everyone</h2><div id="ease2" class="row"><button data-e="0">Normal</button><button data-e="1">Easy</button></div></div><div id="lockrow"><h2>Who can change teams</h2><div id="locks" class="row"><button data-f="1">Everyone</button><button data-f="0">Only me</button></div></div></div>
   <div><h2>CPU skill</h2><div id="cpus" class="row"></div></div>
   <div id="lobbyend"><p id="lobbywait"></p><button id="begin">Start match</button><button id="leave">Leave</button></div>
 </section>
