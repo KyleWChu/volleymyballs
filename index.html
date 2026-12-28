@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Volleymyballs</title>
-<meta name="description" content="2v2 volleyball in your browser. Play online with friends, against the CPU, or practice drills. Needs a computer with a mouse and keyboard.">
+<meta name="description" content="Volleyball in your browser. Play online with friends, against the CPU, or practice drills. Needs a computer with a mouse and keyboard.">
 <style>
   * { box-sizing: border-box; margin: 0 }
   body { background: #15191d; color: #eef1f3; font: 15px/1.45 system-ui, sans-serif; overflow: hidden; user-select: none }
@@ -16,6 +16,8 @@
   #plate { display: flex; align-items: center; gap: 12px; padding: 5px 16px; background: #14181ce0; border-radius: 9px; font-size: 16px; font-variant-numeric: tabular-nums }
   #plate b { font-size: 26px; line-height: 1; min-width: 44px; padding: 6px 4px; text-align: center; border-radius: 6px } #us { background: #a8271e } #them { background: #1d5fb8 }
   #plate i { width: 9px; height: 9px; border-radius: 50%; background: #f2b84b } #plate i[hidden] { display: block; visibility: hidden }
+  #spots { position: fixed; pointer-events: none; background: #14181cd9; border-radius: 6px } #spots[hidden] { display: none } #spots rect { fill: #ffffff14; stroke: #fff9; stroke-width: 1.5 } #spots path { stroke: #fff; stroke-width: 4 }
+  #spots circle { fill: #a8271e; stroke: #fff9; stroke-width: 1.5 } #spots text { fill: #fff; font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central } #spots .you circle { fill: #f2b84b; stroke: #fff; stroke-width: 2.5 } #spots .you text { fill: #1b1505; font-size: 12px }
   #say { position: fixed; bottom: 44px; width: 100%; text-align: center; font-size: 22px; font-weight: 650; pointer-events: none; text-shadow: 0 1px 5px #000, 0 0 2px #000 }
   #say.high { bottom: auto; top: 160px }
   #pointer { position: fixed; left: -20px; top: -20px; pointer-events: none } #pointer.off { display: none } #pointer path { fill: #f2b84b; stroke: #000; stroke-width: 1.5 }
@@ -26,12 +28,13 @@
   #foot { position: fixed; bottom: 14px; left: 20px; opacity: .8; font-size: 13px; font-weight: 500; white-space: pre; pointer-events: none; text-shadow: 0 1px 3px #000, 0 0 6px #000 }
   #home, #lobby, #settings { position: fixed; inset: 0 auto 0 0; width: min(520px, 100%); background: #1a2025; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; overflow: auto } #home[hidden], #lobby[hidden], #settings[hidden], #firstnote[hidden], #pause[hidden], #restart[hidden] { display: none }
   #pause { position: fixed; inset: 0; display: grid; place-items: center; background: #0d1013b8; overflow: auto; padding: 16px 16px 16px 288px } #box { width: min(460px, 100%); background: #20262b; border-radius: 10px; padding: 26px 28px } #box h1 { margin-bottom: 16px } #box .row { margin: 12px 0 0 }
-  :is(body.home, body.setting) :is(#top, #match, #say, #call, #radar, #cue, #height, #power, #meter, #boost, #last, #foot, #keys, #pointer) { display: none }
+  :is(body.home, body.setting) :is(#top, #spots, #match, #say, #call, #radar, #cue, #height, #power, #meter, #boost, #last, #foot, #keys, #pointer) { display: none }
   h1 { font-size: 28px; line-height: 1.15 }
   #balltip { font-weight: 400; margin-left: 6px } #courts button { padding: 0 0 9px; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center } #courts img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 7px; background: #323b42 } #courts span { display: block; font-size: 13px; font-weight: 400; padding: 0 6px; line-height: 1.3 }
   #balls { grid-auto-flow: row !important; grid-template-columns: repeat(8, 1fr); gap: 6px !important } #balls button { padding: 6px 0 5px; font-size: 13px } #balls canvas { position: static; width: 42px; height: 42px; margin: 0 auto 3px }
   input { font: inherit; font-weight: 600; color: inherit; background: #0f1417; border: 2px solid #56636d; border-radius: 7px; padding: 9px 10px; min-width: 0; width: 100%; user-select: text } input:focus-visible { outline: 2px solid #fff } input::placeholder { color: #a9b4bc; font-weight: 400 }
   .pair { display: grid; grid-template-columns: 5fr 3fr; gap: 16px } .pair button { white-space: nowrap; font-size: 14px; padding-inline: 4px } .pair.even { grid-template-columns: 1fr 1fr }
+  .match { display: grid; grid-template-columns: 2fr 3fr; gap: 16px }
   #hometop { display: flex; justify-content: space-between; align-items: center } #hometop button { padding: 6px 14px }
   #settings { gap: 22px } .opt { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-weight: 600 } .opt output { font-variant-numeric: tabular-nums } .opt input { grid-column: 1 / 3; padding: 0; border: 0; background: none; height: 24px; accent-color: #f2b84b; cursor: pointer } .opt input:disabled { opacity: .4; cursor: default }
   #settingsdone { background: #f2b84b; color: #1b1505 } #settingsdone:hover { background: #ffc961 }
@@ -77,11 +80,12 @@
   @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
   @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
 </style>
-  <script type="module" crossorigin src="./assets/index-DkyNWSeZ.js"></script>
+  <script type="module" crossorigin src="./assets/index-iz30OASX.js"></script>
 </head>
 <body>
 <div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
 <div id="match" hidden><div id="plate"><i id="usdot"></i><span id="usname">You</span><b id="us">0</b><b id="them">0</b><span id="themname">CPU</span><i id="themdot"></i></div></div>
+<svg id="spots" hidden viewBox="0 0 120 116" width="120" height="116" role="img" aria-label="Your team's positions, net at the top"><rect x="6" y="6" width="108" height="108"/><path d="M0 6H120"/><g id="spotmarks"></g></svg>
 <div id="say" role="status"></div><div id="pointer" class="off" aria-hidden="true"><svg viewBox="-20 -20 40 40" width="40" height="40"><path d="M16 0L-10 -12L-4 0L-10 12Z"/></svg></div>
 <div id="call" role="status"><div id="word"></div><div id="detail"></div></div>
 <div id="radar" class="off"><div id="rlast" hidden>Last spike</div><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle id="rreach" cx="60" cy="60" r="26"/><path d="M54 60h12M60 54v12"/><path id="rline"/><circle id="rghost" r="6"/><circle id="rball" r="7"/></svg><b id="rword"></b><div id="rhelp"></div></div>
@@ -97,7 +101,7 @@
   <section><h2>Play online with friends</h2>
     <div id="online"><input id="name" maxlength="12" placeholder="Your name" aria-label="Your name" autocomplete="off" spellcheck="false"><button id="host">Host a game</button><input id="code" maxlength="80" placeholder="Code" aria-label="Game code" autocomplete="off" spellcheck="false"><button id="join">Join</button></div>
     <p id="netmsg" role="status"></p></section>
-  <section><h2>2v2 match against the CPU</h2><div id="levels" class="row"></div></section>
+  <section><h2>Match against the CPU</h2><div class="match"><div id="sizes" class="row" role="group" aria-label="Team size"></div><div id="levels" class="row" role="group" aria-label="CPU skill"></div></div></section>
   <section><h2>Practice drills</h2><div id="drills" class="row"></div></section>
   <section><h2>Court</h2><div id="courts" class="row"></div></section>
   <section><h2>Ball <span id="balltip"></span></h2><div id="balls" class="row"></div></section>
