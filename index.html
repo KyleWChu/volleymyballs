@@ -17,7 +17,7 @@
   #plate b { font-size: 26px; line-height: 1; min-width: 44px; padding: 6px 4px; text-align: center; border-radius: 6px } #us { background: #a8271e } #them { background: #1d5fb8 }
   #plate i { width: 9px; height: 9px; border-radius: 50%; background: #f2b84b } #plate i[hidden] { display: block; visibility: hidden }
   #spots { position: fixed; pointer-events: none; background: #14181cd9; border-radius: 6px } #spots[hidden] { display: none } #spots rect { fill: #ffffff14; stroke: #fff9; stroke-width: 1.5 } #spots path { stroke: #fff; stroke-width: 4 }
-  #spots circle { fill: #a8271e; stroke: #fff9; stroke-width: 1.5 } #spots text { fill: #fff; font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central } #spots .you circle { fill: #f2b84b; stroke: #fff; stroke-width: 2.5 } #spots .you text { fill: #1b1505; font-size: 12px }
+  #spots circle { fill: #a8271e; stroke: #fff9; stroke-width: 1.5 } #spots text { fill: #fff; font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central } #spots .you circle { fill: #f2b84b; stroke: #fff; stroke-width: 2.5 } #spots .you text { fill: #1b1505; font-size: 12px } #spots.big { width: 156px; height: 151px } #spots .lib circle { fill: #e88a1a } #spots .lib text { fill: #1b1505 } #spots path.then { stroke: #f2b84b; stroke-width: 2.5 } #spots circle.then { fill: none; stroke: #f2b84b; stroke-width: 3; stroke-dasharray: 5 3 }
   #say { position: fixed; bottom: 44px; width: 100%; text-align: center; font-size: 22px; font-weight: 650; pointer-events: none; text-shadow: 0 1px 5px #000, 0 0 2px #000 }
   #say.high { bottom: auto; top: 160px }
   #pointer { position: fixed; left: -20px; top: -20px; pointer-events: none } #pointer.off { display: none } #pointer path { fill: #f2b84b; stroke: #000; stroke-width: 1.5 }
@@ -34,7 +34,7 @@
   #balls { grid-auto-flow: row !important; grid-template-columns: repeat(8, 1fr); gap: 6px !important } #balls button { padding: 6px 0 5px; font-size: 13px } #balls canvas { position: static; width: 42px; height: 42px; margin: 0 auto 3px }
   input { font: inherit; font-weight: 600; color: inherit; background: #0f1417; border: 2px solid #56636d; border-radius: 7px; padding: 9px 10px; min-width: 0; width: 100%; user-select: text } input:focus-visible { outline: 2px solid #fff } input::placeholder { color: #a9b4bc; font-weight: 400 }
   .pair { display: grid; grid-template-columns: 5fr 3fr; gap: 16px } .pair button { white-space: nowrap; font-size: 14px; padding-inline: 4px } .pair.even { grid-template-columns: 1fr 1fr }
-  .match { display: grid; grid-template-columns: 2fr 3fr; gap: 16px }
+  .match { display: grid; gap: 8px } #rolerow[hidden], #jobrow[hidden] { display: none } #roles button { padding-inline: 2px; font-size: 14px }
   #hometop { display: flex; justify-content: space-between; align-items: center } #hometop button { padding: 6px 14px }
   #settings { gap: 22px } .opt { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-weight: 600 } .opt output { font-variant-numeric: tabular-nums } .opt input { grid-column: 1 / 3; padding: 0; border: 0; background: none; height: 24px; accent-color: #f2b84b; cursor: pointer } .opt input:disabled { opacity: .4; cursor: default }
   #settingsdone { background: #f2b84b; color: #1b1505 } #settingsdone:hover { background: #ffc961 }
@@ -69,7 +69,7 @@
   button { font: inherit; font-weight: 600; color: inherit; background: #323b42; border: 2px solid transparent; border-radius: 7px; padding: 10px; cursor: pointer }
   button:hover { background: #3d4850 } button:disabled { opacity: .6; cursor: default } button:focus-visible { outline: 2px solid #fff }
   button[aria-pressed=true] { border-color: #f2b84b }
-  #play, #resume { width: 100%; background: #f2b84b; color: #1b1505; font-size: 17px } #play:hover, #resume:hover { background: #ffc961 } #play { margin-top: auto; flex: none }
+  #play, #resume { width: 100%; background: #f2b84b; color: #1b1505; font-size: 17px } #play:hover, #resume:hover { background: #ffc961 } #play { margin-top: auto; flex: none; position: sticky; bottom: 0; box-shadow: 0 0 0 8px #1a2025 }
   @media (max-height: 760px) { #home { padding: 16px 24px; gap: 11px } #home .row button { padding-top: 7px; padding-bottom: 7px } #home #courts button { padding: 0 0 6px } #home #balls button { padding: 4px 0 } #courts img { aspect-ratio: 2 / 1 } }
   #keys { position: fixed; left: 20px; top: 84px; width: 252px; padding: 12px; background: #14181cd9; border-radius: 9px; font-size: 14px; pointer-events: none }
   #keys[hidden] { display: none }
@@ -80,7 +80,7 @@
   @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
   @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
 </style>
-  <script type="module" crossorigin src="./assets/index-iz30OASX.js"></script>
+  <script type="module" crossorigin src="./assets/index-CtNeDam4.js"></script>
 </head>
 <body>
 <div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
@@ -101,7 +101,7 @@
   <section><h2>Play online with friends</h2>
     <div id="online"><input id="name" maxlength="12" placeholder="Your name" aria-label="Your name" autocomplete="off" spellcheck="false"><button id="host">Host a game</button><input id="code" maxlength="80" placeholder="Code" aria-label="Game code" autocomplete="off" spellcheck="false"><button id="join">Join</button></div>
     <p id="netmsg" role="status"></p></section>
-  <section><h2>Match against the CPU</h2><div class="match"><div id="sizes" class="row" role="group" aria-label="Team size"></div><div id="levels" class="row" role="group" aria-label="CPU skill"></div></div></section>
+  <section><h2>Match against the CPU</h2><div class="match"><div id="sizes" class="row" role="group" aria-label="Team size"></div><div id="levels" class="row" role="group" aria-label="CPU skill"></div><div id="rolerow" hidden><h2>Your position</h2><div id="roles" class="row"></div></div><div id="jobrow" hidden><h2>Your job</h2><div id="jobs" class="row"></div></div></div></section>
   <section><h2>Practice drills</h2><div id="drills" class="row"></div></section>
   <section><h2>Court</h2><div id="courts" class="row"></div></section>
   <section><h2>Ball <span id="balltip"></span></h2><div id="balls" class="row"></div></section>
@@ -138,7 +138,7 @@
   <div data-k="jump"><kbd>Space</kbd><span>Jump; block at net</span></div>
   <div data-k="aim"><kbd>Mouse</kbd><span>Aim passes, spikes</span></div>
   <h3>Ground: hold, release</h3>
-  <div data-k="pass"><kbd>Left click</kbd><span>Pass; dive on the run</span></div>
+  <div data-k="pass"><kbd>Left click</kbd><span>Pass; dive on the run; to dig, hold early, then WASD</span></div>
   <div data-k="set"><kbd>F</kbd><span>Set (or right click)</span></div>
   <div data-k="setdir"><kbd>F + WASD</kbd><span>Aim the set</span></div>
   <h3>Air: hold, release</h3>
