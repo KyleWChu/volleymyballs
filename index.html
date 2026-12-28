@@ -26,8 +26,13 @@
   #word { font-size: 34px; font-weight: 700 } #detail { font-size: 17px; font-variant-numeric: tabular-nums }
   .good { color: #8fe3a5 } .ok { color: #ffd67a } .bad { color: #ff9a8a }
   #foot { position: fixed; bottom: 14px; left: 20px; opacity: .8; font-size: 13px; font-weight: 500; white-space: pre; pointer-events: none; text-shadow: 0 1px 3px #000, 0 0 6px #000 }
-  #home, #lobby, #settings { position: fixed; inset: 0 auto 0 0; width: min(520px, 100%); background: #1a2025; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; overflow: auto } #home[hidden], #lobby[hidden], #settings[hidden], #firstnote[hidden], #pause[hidden], #restart[hidden] { display: none }
+  #home, #lobby, #settings, #guide { position: fixed; inset: 0 auto 0 0; width: min(520px, 100%); background: #1a2025; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; overflow: auto } #home[hidden], #lobby[hidden], #settings[hidden], #guide[hidden], #firstnote[hidden], #pause[hidden], #restart[hidden] { display: none }
   #pause { position: fixed; inset: 0; display: grid; place-items: center; background: #0d1013b8; overflow: auto; padding: 16px 16px 16px 288px } #box { width: min(460px, 100%); background: #20262b; border-radius: 10px; padding: 26px 28px } #box h1 { margin-bottom: 16px } #box .row { margin: 12px 0 0 }
+  #pause { align-items: safe center } #box.wide { width: min(700px, 100%); padding: 20px 26px } #box.wide h1 { margin-bottom: 8px; font-size: 24px } #stats { margin-bottom: 14px } .sheet[hidden] { display: none }
+  .sheet h2 { font-size: 14px; font-weight: 600; margin: 0 0 6px } .sheet .tiles { display: grid; grid-template-columns: repeat(8, auto); gap: 8px; margin-bottom: 10px; color: #ffd67a } .tiles b { display: block; font-size: 17px; white-space: nowrap; line-height: 1.2; font-variant-numeric: tabular-nums } .tiles span { display: block; font-size: 13px; line-height: 1.2; color: #eef1f3; opacity: .85 }
+  .sheet table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums } .sheet :is(th, td) { padding: 1px 6px; text-align: right; font-weight: 400 } .sheet th[scope=col] { font-size: 13px; opacity: .85 } .sheet th:first-child { text-align: left; white-space: pre } .sheet th[scope=rowgroup] { font-weight: 700; border-left: 4px solid #d8473c; padding: 4px 8px } .sheet .them th[scope=rowgroup] { border-color: #3f86e6 }
+  .sheet .them tr:first-child > * { padding-top: 6px } .sheet .me > * { color: #ffd67a; font-weight: 650 } .sheet .sum > * { border-top: 1px solid #fff3 } .sheet p { margin-top: 8px; font-size: 13px; opacity: .85 }
+  #results { position: fixed; right: 20px; top: 20px; width: min(640px, calc(100vw - 560px)); max-height: calc(100vh - 40px); overflow: auto; background: #1a2025f2; border-radius: 10px; padding: 20px 24px } @media (max-width: 1080px) { #results { display: none } }
   :is(body.home, body.setting) :is(#top, #spots, #match, #say, #call, #radar, #cue, #height, #power, #meter, #boost, #last, #foot, #keys, #pointer) { display: none }
   h1 { font-size: 28px; line-height: 1.15 }
   #balltip { font-weight: 400; margin-left: 6px } #courts button { padding: 0 0 9px; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center } #courts img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 7px; background: #323b42 } #courts span { display: block; font-size: 13px; font-weight: 400; padding: 0 6px; line-height: 1.3 }
@@ -37,7 +42,8 @@
   .match { display: grid; gap: 8px } #rolerow[hidden], #jobrow[hidden] { display: none } #roles button { padding-inline: 2px; font-size: 14px }
   #hometop { display: flex; justify-content: space-between; align-items: center } #hometop button { padding: 6px 14px }
   #settings { gap: 22px } .opt { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-weight: 600 } .opt output { font-variant-numeric: tabular-nums } .opt input { grid-column: 1 / 3; padding: 0; border: 0; background: none; height: 24px; accent-color: #f2b84b; cursor: pointer } .opt input:disabled { opacity: .4; cursor: default }
-  #settingsdone { background: #f2b84b; color: #1b1505 } #settingsdone:hover { background: #ffc961 }
+  #guide { overflow: hidden } #topics { flex: 1; min-height: 0; overflow: auto; display: grid; gap: 6px; align-content: start } #guide details { background: #252d33; border-radius: 7px } #guide summary { padding: 10px 12px; font-weight: 600; cursor: pointer; border-radius: 7px } #guide summary:hover { background: #323b42 } #guide summary:focus-visible { outline: 2px solid #fff } #guide i { font-style: normal; font-weight: 400; font-size: 13px; opacity: .85; margin-left: 6px } #guide p { padding: 0 12px 10px } #guide kbd { padding: 1px 6px; white-space: nowrap }
+  #guidedone { flex: none } :is(#settingsdone, #guidedone) { background: #f2b84b; color: #1b1505 } :is(#settingsdone, #guidedone):hover { background: #ffc961 }
   #online { display: grid; grid-template-columns: 1.1fr 1.2fr 1fr .7fr; gap: 8px } #code { text-transform: uppercase } #netmsg:empty, #lobbynote:empty { display: none } #netmsg, #lobbynote { margin-top: 8px; color: #ffd67a }
   #share { display: flex; align-items: center; gap: 14px } #bigcode { font-size: 38px; letter-spacing: 5px; line-height: 1; user-select: text } #share button { flex: 1 }
   #seats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #seats h3 { font-size: 14px; font-weight: 600 } #seats button { text-align: left; min-height: 56px; line-height: 1.25 } #seats button:disabled { opacity: 1 } #seats button:disabled:hover { background: #323b42 } #seats button.held { background: #5a4a1e; border-color: #ffd67a } #teamhead { display: flex; justify-content: space-between; align-items: end; margin-bottom: 6px } #teamhead button { padding: 5px 12px; font-size: 14px } #teamhead [hidden], #lockrow[hidden] { display: none } #seathint { margin-top: 8px; font-size: 14px }
@@ -80,7 +86,7 @@
   @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
   @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
 </style>
-  <script type="module" crossorigin src="./assets/index-CtNeDam4.js"></script>
+  <script type="module" crossorigin src="./assets/index-Bb39InuN.js"></script>
 </head>
 <body>
 <div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
@@ -97,7 +103,7 @@
 <div id="last" hidden><div id="lkind"></div><b id="lout"></b><div id="llines"></div></div>
 <div id="foot"></div>
 <main id="home">
-  <div id="hometop"><h1>Volleymyballs</h1><button id="opensettings">Settings</button></div>
+  <div id="hometop"><h1>Volleymyballs</h1><div><button id="openguide">How to play</button> <button id="opensettings">Settings</button></div></div>
   <section><h2>Play online with friends</h2>
     <div id="online"><input id="name" maxlength="12" placeholder="Your name" aria-label="Your name" autocomplete="off" spellcheck="false"><button id="host">Host a game</button><input id="code" maxlength="80" placeholder="Code" aria-label="Game code" autocomplete="off" spellcheck="false"><button id="join">Join</button></div>
     <p id="netmsg" role="status"></p></section>
@@ -116,6 +122,7 @@
   <div><h2>CPU skill</h2><div id="cpus" class="row"></div></div>
   <div id="lobbyend"><p id="lobbywait"></p><button id="begin">Start match</button><button id="leave">Leave</button></div>
 </section>
+<aside id="results" class="sheet" aria-label="Last match" hidden></aside>
 <section id="settings" aria-label="Settings" hidden>
   <h1>Settings</h1>
   <div class="opt"><label for="o-height">Camera height</label><output id="v-height" for="o-height"></output><input type="range" id="o-height" min="-0.4" max="1.6" step="0.1"></div>
@@ -125,10 +132,28 @@
   <div class="opt"><label for="o-sound">Sound</label><output id="v-sound" for="o-sound"></output><input type="range" id="o-sound" min="0" max="100" step="5"></div>
   <div class="row"><button id="defaults">Reset to normal</button><button id="settingsdone">Done</button></div>
 </section>
+<section id="guide" aria-label="How to play" hidden>
+  <h1>How to play</h1>
+  <div id="topics">
+  <details name="guide" open><summary>The basics</summary><p>Win points by landing the ball on the other side, or by making them lose it. First to 21, win by 2. Your team gets three touches, and nobody may touch it twice in a row. A block doesn't count as a touch.</p><p>Nearly everything works the same way: <b>look</b> where you want it to go, <b>hold</b> for power, <b>let go</b> on time.</p><p>New here? Try the practice drills on Home first, or press <kbd>L</kbd> in a match for aids that show where to stand and when to let go.</p></details>
+  <details name="guide"><summary>Serve</summary><p>Hold <kbd>Left click</kbd> to build power, let go to hit. The very end of the bar goes out.</p><p>Before you start holding, you can walk along the line to pick your spot.</p></details>
+  <details name="guide"><summary>Pass</summary><p>Get behind the ball and stop. Hold <kbd>Left click</kbd>, then let go just as the ball reaches your arms. Passing on the move is less accurate.</p><p>For a ball dropping out of reach, run at it while holding <kbd>Left click</kbd> to dive.</p></details>
+  <details name="guide"><summary>Set</summary><p>Get under the ball, hold <kbd>F</kbd> or right click, pick a direction with <kbd>W A S D</kbd>, and let go as it reaches your hands. Forward and backward are easiest, sideways is harder.</p><p><kbd>Q</kbd> and <kbd>E</kbd> change how high you set. Higher gives your hitter more time, but the blockers too.</p></details>
+  <details name="guide"><summary>Spike and tip</summary><p>Sprint in with <kbd>Shift</kbd>, since a faster run-up jumps higher. Press <kbd>Space</kbd> to jump, hold <kbd>Left click</kbd> for power, and let go as the ball comes down to your hand.</p><p>Use <kbd>F</kbd> instead for a tip: a soft ball over the block, or in front of defenders who are sitting back.</p><p>Defenders read where you're looking as you take off. Turn in the air to fool them.</p></details>
+  <details name="guide"><summary>Block</summary><p>Jump at the net while the other team attacks and your hands go up by themselves. Line up with the hitter and jump just after they do.</p><p>If the ball goes off your block and out, it's their point, so chase it.</p></details>
+  <details name="guide"><summary>Dig a spike</summary><p>A spike reaches you in under half a second, so get ready <b>before</b> they hit it. Get in place and hold <kbd>Left click</kbd>. The yellow ring is how far you can reach.</p><p>When they hit, press the way the ball is going with <kbd>W A S D</kbd>, still holding. You'll step or dive to it, and it pops up for a teammate. There's no need to time letting go.</p><p>Press nothing, or the wrong way, and you only control balls hit almost straight at you. You're slow while holding, so watch for tips. Nothing stops you digging a ball that was going out, either.</p></details>
+  <details name="guide"><summary>Fake an attack <i>3v3 and up</i></summary><p>When the set is going to a teammate, run in as if it were yours. A blocker near you may follow. Then jump, and they'll jump with you, leaving your teammate a clearer shot.</p><p>It has to look real: sprint at the net as the ball is set. Fake too often and they stop believing you, until you attack for real.</p></details>
+  <details name="guide"><summary>Read their tricks <i>3v3 and up</i></summary><p>On Normal and Hard, the CPU uses fast sets, back sets and fake attackers.</p><p>All of them need a good pass, so after a bad one, expect a plain high set. A setter arches their back just before setting behind them.</p></details>
+  <details name="guide"><summary>Boost</summary><p>A well-timed pass makes the next set easier, and a well-timed set makes the spike easier. Do both and it stacks. Both teams get it.</p></details>
+  <details name="guide"><summary>Team sizes and positions</summary><p><b>2v2:</b> no rotation. You take turns serving.</p><p><b>3v3 to 5v5:</b> when your team wins the serve back, everyone moves one spot clockwise. The chart at the top left shows where you belong. Pick "Always setter" on Home to set every time.</p><p><b>6v6:</b> pick a position, and switch to its spot after the serve. Back-row players can't block, and can only spike if they jump from behind the 3 m line. The libero is there to pass and dig, and can't spike.</p></details>
+  </div>
+  <button id="guidedone">Done</button>
+</section>
 <div id="pause" hidden><div id="box">
   <h1 id="headline">Paused</h1><p id="pausenote"></p>
+  <div id="stats" class="sheet" hidden></div>
   <button id="resume">Resume</button>
-  <div class="row"><button id="restart">Start over</button><button id="menusettings">Settings</button><button id="gohome">Home</button></div>
+  <div class="row"><button id="restart">Start over</button><button id="menuguide">How to play</button><button id="menusettings">Settings</button><button id="gohome">Home</button></div>
   <button id="report" hidden>Copy connection report</button>
 </div></div>
 <aside id="keys" aria-label="Controls">
