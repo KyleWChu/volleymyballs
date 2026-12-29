@@ -76,6 +76,17 @@
         font-size: 16px;
         font-variant-numeric: tabular-nums;
       }
+      #setcount {
+        align-self: center;
+        margin-left: 10px;
+        padding: 4px 10px;
+        background: #14181ce0;
+        border-radius: 7px;
+        font-weight: 600;
+      }
+      #setcount:empty {
+        display: none;
+      }
       #plate b {
         font-size: 26px;
         line-height: 1;
@@ -528,6 +539,7 @@
         grid-template-columns: 1fr 1fr;
       }
       #rolerow[hidden],
+      #lengthrow[hidden],
       #jobrow[hidden] {
         display: none;
       }
@@ -537,6 +549,13 @@
       }
       #home {
         gap: 22px;
+      }
+      #home:has(#lengthrow:not([hidden])) {
+        gap: 16px;
+        padding-block: 18px;
+      }
+      #matchmode:has(#lengthrow:not([hidden])) {
+        gap: 14px;
       }
       .mode {
         display: flex;
@@ -808,48 +827,154 @@
         cursor: default;
       }
       #guide {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / 148px minmax(0, 1fr);
+        gap: 0;
+        padding: 0;
         overflow: hidden;
       }
       #topics {
-        flex: 1;
-        min-height: 0;
+        grid-row: 1 / 3;
         overflow: auto;
-        display: grid;
-        gap: 6px;
-        align-content: start;
+        padding: 24px 10px 16px;
+        background: #12171b;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
       }
-      #guide details {
-        background: #252d33;
-        border-radius: 7px;
+      #topics h1 {
+        font-size: 19px;
+        padding-left: 12px;
       }
-      #guide summary {
-        padding: 10px 12px;
-        font-weight: 600;
-        cursor: pointer;
-        border-radius: 7px;
-      }
-      #guide summary:hover {
-        background: #323b42;
-      }
-      #guide summary:focus-visible {
-        outline: 2px solid #fff;
-      }
-      #guide i {
-        font-style: normal;
-        font-weight: 400;
+      #topics h2 {
+        margin: 14px 0 3px;
+        padding-left: 12px;
         font-size: 13px;
-        opacity: 0.85;
-        margin-left: 6px;
+        font-weight: 500;
+        color: #9fabb3;
       }
-      #guide p {
-        padding: 0 12px 10px;
+      #topics button {
+        flex: none;
+        padding: 6px 12px;
+        text-align: left;
+        font-size: 16px;
+        background: none;
+        border: 0;
+        color: #c3cbd1;
+      }
+      #topics button:hover {
+        background: #232b31;
+        color: #fff;
+      }
+      #topics button[aria-current] {
+        background: #eef1f3;
+        color: #14181c;
+      }
+      #pages {
+        overflow: auto;
+        padding: 24px 26px;
+      }
+      #pages article {
+        display: grid;
+        gap: 14px;
+        animation: page 0.18s ease-out;
+      }
+      #pages [hidden] {
+        display: none;
+      }
+      @keyframes page {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #pages article {
+          animation: none;
+        }
+      }
+      #pages h2 {
+        font-size: 30px;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      #pages h2 i {
+        display: block;
+        margin-top: 6px;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: 0;
+        color: #9fabb3;
+      }
+      #pages h3 {
+        margin: 2px 0 -12px;
+        font-size: 16px;
+      }
+      #pages p {
+        line-height: 1.5;
+        color: #d5dbdf;
+      }
+      #pages b {
+        color: #fff;
+      }
+      #pages .films button {
+        flex: 1 1 auto;
+        padding: 7px 8px;
+        font-size: 14px;
+      }
+      #guidefoot {
+        display: flex;
+        gap: 8px;
+        padding: 14px 26px 24px;
+      }
+      #guidefoot button {
+        flex: 1;
+      }
+      #film {
+        position: fixed;
+        left: min(520px, 100%);
+        right: 0;
+        bottom: 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 12px;
+        padding: 0 20px;
+        pointer-events: none;
+      }
+      #film[hidden] {
+        display: none;
+      }
+      #filmtip {
+        max-width: 560px;
+        padding: 9px 16px;
+        background: #14181ce0;
+        border-radius: 8px;
+        font-size: 17px;
+        font-weight: 600;
+        text-align: center;
+        text-wrap: balance;
+      }
+      #filmkeys {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+      #filmkeys kbd {
+        white-space: nowrap;
+        padding: 5px 10px;
+        opacity: 0.75;
+      }
+      #filmkeys .on {
+        background: #f2b84b;
+        color: #1b1505;
+        opacity: 1;
       }
       #guide kbd {
         padding: 1px 6px;
         white-space: nowrap;
-      }
-      #guidedone {
-        flex: none;
       }
       :is(#settingsdone, #guidedone, #looksdone, #playerdone, #host, #code:not(:placeholder-shown) + #join) {
         background: #f2b84b;
@@ -1442,7 +1567,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-B41kxZLJ.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNJJrHun.js"></script>
   </head>
   <body>
     <div id="top">
@@ -1457,6 +1582,7 @@
         <i id="usdot"></i><span id="usname">You</span><b id="us">0</b><b id="them">0</b><span id="themname">CPU</span
         ><i id="themdot"></i>
       </div>
+      <div id="setcount"></div>
     </div>
     <div id="spots" hidden>
       <svg id="spotmap" role="img" aria-label="The court from above"></svg>
@@ -1531,6 +1657,10 @@
         <section id="rolerow" hidden>
           <h2>Your position</h2>
           <div id="roles" class="row seg" role="group" aria-label="Your position"></div>
+        </section>
+        <section id="lengthrow" hidden>
+          <h2>Match length</h2>
+          <div id="lengths" class="row seg" role="group" aria-label="Match length"></div>
         </section>
         <section id="jobrow" hidden>
           <h2>Your job</h2>
@@ -1725,13 +1855,13 @@
       <div class="row"><button id="defaults">Reset to normal</button><button id="settingsdone">Done</button></div>
     </section>
     <section id="guide" aria-label="How to play" hidden>
-      <h1>How to play</h1>
-      <div id="topics">
-        <details name="guide" open>
-          <summary>The basics</summary>
+      <nav id="topics" aria-label="Topics"><h1>How to play</h1></nav>
+      <div id="pages">
+        <article data-topic="Basics" data-group="Start here" data-films="rally" hidden>
+          <h2>The basics</h2>
           <p>
-            Win points by landing the ball on the other side, or by making them lose it. First to 21, win by 2. Your
-            team gets three touches, and nobody may touch it twice in a row. A block doesn't count as a touch.
+            Land the ball on the other side, or make them lose it, and the point is yours. You get three touches to do
+            it: usually a pass, a set and a spike.
           </p>
           <p>
             The map at the top left shows how each point ended: a dot where the ball was hit and a cross where it came
@@ -1745,40 +1875,94 @@
             New here? Try the Practice tab first, turn on Easy contact in Settings, or press <kbd>L</kbd> in a match for
             aids that show where to stand and when to let go. Settings lets you pick which ones.
           </p>
-        </details>
-        <details name="guide">
-          <summary>Serve</summary>
+        </article>
+        <article data-topic="Rules" data-films="rally leave" hidden>
+          <h2>The rules</h2>
+          <h3>Scoring</h3>
+          <p>Every rally is a point. First to 21, and you have to win by 2.</p>
+          <h3>Touches</h3>
           <p>
-            <b>Standing:</b> hold <kbd>Left click</kbd> for power, let go to hit. It goes where you aim and is the
-            safest, but the easiest to pass.
+            Three a side, and nobody may touch it twice in a row. A block doesn't count: you still get three, and the
+            blocker may play it again.
           </p>
+          <h3>In or out</h3>
           <p>
-            <b>Float:</b> tap <kbd>F</kbd> or right click to toss the ball up, then hold it for power and let go as the
-            ball drops to your hand. You don't need to move, but the timing is tight. Hit clean, it drifts on the way
-            and is hard to pass; early goes long, late drops short or into the net, and either way it drifts less.
-            Medium power drifts most.
+            On the line is in. If it lands out, the team that touched it last loses the point, so a ball that goes off
+            your block and out is theirs.
           </p>
+          <h3>The net</h3>
+          <p>The ball may touch it, even on a serve, but has to cross above it and between the two striped poles.</p>
+          <h3>Serving</h3>
+          <p>Win the point and you serve next. One try only: in the net or out is their point.</p>
+        </article>
+        <article data-topic="6v6 rules" data-films="fault back wall" hidden>
+          <h2>6v6 rules</h2>
+          <h3>Back row</h3>
           <p>
-            <b>Jump serve:</b> press <kbd>Space</kbd> to toss the ball ahead of you. Run in with <kbd>Shift</kbd>,
-            <kbd>Space</kbd> to jump, hold <kbd>Left click</kbd> and let go as you meet it, like a spike. It's the
-            hardest to return, but late goes in the net, and dropping the toss loses the point.
+            The three players at the back can't block, and can only spike a ball above the net if they jump from behind
+            the 3 m (10 ft) line. Landing past it is fine. Your line turns blue when that matters, and red if the ball
+            is yours and you're over it: bump it instead, or get back behind.
+          </p>
+          <h3>Their serve</h3>
+          <p>Nobody may block it, or spike it above the net from in front of the 3 m line.</p>
+          <h3>Libero</h3>
+          <p>
+            Never spikes a ball above the net, and never blocks. If they set it with their hands from in front of the
+            line, nobody may spike that ball above the net either, so they bump it there.
+          </p>
+          <h3>Best of 3 sets</h3>
+          <p>The longer match on Home. Sets go to 25, and the third to 15, always by 2.</p>
+        </article>
+        <article data-topic="Teams" data-films="rotate" hidden>
+          <h2>Team sizes</h2>
+          <h3>2v2</h3>
+          <p>No rotation. You take turns serving.</p>
+          <h3>3v3 to 5v5</h3>
+          <p>
+            When your team wins the serve back, everyone moves one spot clockwise. The map at the top left shows where
+            you belong. Pick "Always setter" on Home to set every time.
+          </p>
+          <h3>6v6</h3>
+          <p>
+            Pick a position, and switch to its spot after the serve. The libero passes and digs better than anyone, with
+            more reach and easier timing, but can't spike or block.
+          </p>
+        </article>
+        <article data-topic="Serve" data-group="Skills" data-films="stand float jump" hidden>
+          <h2>Serve</h2>
+          <p data-for="stand">
+            Hold <kbd>Left click</kbd> for power, let go to hit. It goes where you aim and is the safest, but the
+            easiest to pass.
+          </p>
+          <p data-for="float">
+            Tap <kbd>F</kbd> or right click to toss the ball up, then hold it for power and let go as the ball drops to
+            your hand. You don't need to move, but the timing is tight. Hit clean, it drifts on the way and is hard to
+            pass; early goes long, late drops short or into the net, and either way it drifts less. Medium power drifts
+            most.
+          </p>
+          <p data-for="jump">
+            Press <kbd>Space</kbd> to toss the ball ahead of you. Run in with <kbd>Shift</kbd>, <kbd>Space</kbd> to
+            jump, hold <kbd>Left click</kbd> and let go as you meet it, like a spike. It's the hardest to return, but
+            late goes in the net, and dropping the toss loses the point.
           </p>
           <p>Before serving you can walk along the line to pick your spot. Try all three in the Serve drill.</p>
-        </details>
-        <details name="guide">
-          <summary>Pass</summary>
-          <p>
+        </article>
+        <article data-topic="Pass" data-films="pass dive leave" hidden>
+          <h2>Pass</h2>
+          <p data-for="pass">
             Get behind the ball and stop. Hold <kbd>Left click</kbd>, then let go just as the ball reaches your arms.
             Passing on the move is less accurate.
           </p>
-          <p>
+          <p data-for="leave">
             Serves can go out. When one is heading for a line, you'll hear "In or out?": let it go and it's your point
             if it lands out, but theirs if it lands in. On the line is in.
           </p>
-          <p>For a ball dropping out of reach, run at it while holding <kbd>Left click</kbd> to dive.</p>
-        </details>
-        <details name="guide">
-          <summary>Set</summary>
+          <p data-for="dive">
+            For a ball dropping out of reach, run at it while holding <kbd>Left click</kbd> to dive.
+          </p>
+        </article>
+        <article data-topic="Set" data-films="set" hidden>
+          <h2>Set</h2>
           <p>
             Get under the ball, hold <kbd>F</kbd> or right click, pick a direction with <kbd>W A S D</kbd>, and let go
             as it reaches your hands. Forward and backward are easiest, sideways is harder.
@@ -1787,29 +1971,29 @@
             <kbd>Q</kbd> and <kbd>E</kbd> change how high you set. Higher gives your hitter more time, but the blockers
             too.
           </p>
-        </details>
-        <details name="guide">
-          <summary>Spike and tip</summary>
-          <p>
+        </article>
+        <article data-topic="Spike" data-films="spike tip" hidden>
+          <h2>Spike and tip</h2>
+          <p data-for="spike">
             Sprint in with <kbd>Shift</kbd>, since a faster run-up jumps higher. Press <kbd>Space</kbd> to jump, hold
             <kbd>Left click</kbd> for power, and let go as the ball comes down to your hand.
           </p>
-          <p>
+          <p data-for="tip">
             Use <kbd>F</kbd> instead for a tip: a soft ball over the block, or in front of defenders who are sitting
             back.
           </p>
-          <p>Defenders read where you're looking as you take off. Turn in the air to fool them.</p>
-        </details>
-        <details name="guide">
-          <summary>Block</summary>
+          <p data-for="spike">Defenders read where you're looking as you take off. Turn in the air to fool them.</p>
+        </article>
+        <article data-topic="Block" data-films="block" hidden>
+          <h2>Block</h2>
           <p>
             Jump at the net while the other team attacks and your hands go up by themselves. Line up with the hitter and
             jump just after they do.
           </p>
           <p>If the ball goes off your block and out, it's their point, so chase it.</p>
-        </details>
-        <details name="guide">
-          <summary>Dig a spike</summary>
+        </article>
+        <article data-topic="Dig" data-films="dig" hidden>
+          <h2>Dig a spike</h2>
           <p>
             A spike reaches you in under half a second, so get ready <b>before</b> they hit it. Get in place and hold
             <kbd>Left click</kbd>. The yellow ring is how far you can reach.
@@ -1822,9 +2006,9 @@
             Press nothing, or the wrong way, and you only control balls hit almost straight at you. You're slow while
             holding, so watch for tips. Nothing stops you digging a ball that was going out, either.
           </p>
-        </details>
-        <details name="guide">
-          <summary>Fake an attack <i>3v3 and up</i></summary>
+        </article>
+        <article data-topic="Fakes" data-group="Tactics" data-films="fake" hidden>
+          <h2>Fake an attack <i>3v3 and up</i></h2>
           <p>
             When the set is going to a teammate, run in as if it were yours. A blocker near you may follow. Then jump,
             and they'll jump with you, leaving your teammate a clearer shot.
@@ -1833,38 +2017,29 @@
             It has to look real: sprint at the net as the ball is set. Fake too often and they stop believing you, until
             you attack for real.
           </p>
-        </details>
-        <details name="guide">
-          <summary>Read their tricks <i>3v3 and up</i></summary>
+        </article>
+        <article data-topic="CPU tricks" data-films="trick" hidden>
+          <h2>Read their tricks <i>3v3 and up</i></h2>
           <p>On Normal and Hard, the CPU uses fast sets, back sets and fake attackers.</p>
           <p>
             All of them need a good pass, so after a bad one, expect a plain high set. A setter arches their back just
             before setting behind them.
           </p>
-        </details>
-        <details name="guide">
-          <summary>Boost</summary>
+        </article>
+        <article data-topic="Boost" data-films="rally" hidden>
+          <h2>Boost</h2>
           <p>
             A well-timed pass makes the next set easier, and a well-timed set makes the spike easier. Do both and it
             stacks. Both teams get it.
           </p>
-        </details>
-        <details name="guide">
-          <summary>Team sizes and positions</summary>
-          <p><b>2v2:</b> no rotation. You take turns serving.</p>
-          <p>
-            <b>3v3 to 5v5:</b> when your team wins the serve back, everyone moves one spot clockwise. The map at the top
-            left shows where you belong. Pick "Always setter" on Home to set every time.
-          </p>
-          <p>
-            <b>6v6:</b> pick a position, and switch to its spot after the serve. Back-row players can't block, and can
-            only spike if they jump from behind the 3 m (10 ft) line. The libero is there to pass and dig, and can't
-            spike.
-          </p>
-        </details>
+        </article>
       </div>
-      <button id="guidedone">Done</button>
+      <div id="guidefoot"><button id="guidenext"></button><button id="guidedone">Done</button></div>
     </section>
+    <div id="film" aria-hidden="true" hidden>
+      <p id="filmtip"></p>
+      <div id="filmkeys"></div>
+    </div>
     <div id="pause" hidden>
       <div id="box">
         <h1 id="headline">Paused</h1>
