@@ -741,6 +741,50 @@
       #settings {
         gap: 22px;
       }
+      #aids {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      #aids label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 7px 12px;
+        background: #252d33;
+        border-radius: 7px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #aids label:hover {
+        background: #323b42;
+      }
+      #aids small {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        opacity: 0.85;
+      }
+      #aids input {
+        appearance: none;
+        flex: none;
+        width: 40px;
+        height: 22px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 11px;
+        background: radial-gradient(circle at 11px 50%, #fff 7.5px, #fff0 8.5px) #5b6770;
+        cursor: pointer;
+      }
+      #aids input:checked {
+        background: radial-gradient(circle at 29px 50%, #1b1505 7.5px, #1b150500 8.5px) #f2b84b;
+      }
+      #aids input:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
       .opt {
         display: grid;
         grid-template-columns: 1fr auto;
@@ -1398,7 +1442,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CtjigdgI.js"></script>
+    <script type="module" crossorigin src="./assets/index-B41kxZLJ.js"></script>
   </head>
   <body>
     <div id="top">
@@ -1635,22 +1679,44 @@
           </div>
         </div>
       </div>
-      <div class="opt">
-        <label for="o-height">Camera height</label><output id="v-height" for="o-height"></output
-        ><input type="range" id="o-height" min="-0.4" max="1.6" step="0.1" />
+      <div>
+        <h2 id="aidsfor"></h2>
+        <div id="aids" role="group" aria-labelledby="aidsfor">
+          <label
+            ><span>Timing bar<small>When to let go</small></span
+            ><input type="checkbox" role="switch" id="a-meter" /></label
+          ><label
+            ><span>Ball and set paths<small>Where the ball is going</small></span
+            ><input type="checkbox" role="switch" id="a-path" /></label
+          ><label
+            ><span>Spots and jumps<small>Stand here, jump now</small></span
+            ><input type="checkbox" role="switch" id="a-spot" /></label
+          ><label class="solo"
+            ><span>Half speed<small>Slows the whole game</small></span
+            ><input type="checkbox" role="switch" id="a-slow"
+          /></label>
+        </div>
       </div>
-      <div class="opt">
-        <label for="o-distance">Camera distance</label><output id="v-distance" for="o-distance"></output
-        ><input type="range" id="o-distance" min="70" max="200" step="5" />
+      <div class="pair even">
+        <div class="opt">
+          <label for="o-height">Camera height</label><output id="v-height" for="o-height"></output
+          ><input type="range" id="o-height" min="-0.4" max="1.6" step="0.1" />
+        </div>
+        <div class="opt">
+          <label for="o-distance">Camera distance</label><output id="v-distance" for="o-distance"></output
+          ><input type="range" id="o-distance" min="70" max="200" step="5" />
+        </div>
       </div>
       <p id="firstnote" hidden>Height and distance don't apply in first person.</p>
-      <div class="opt">
-        <label for="o-mouse">Mouse speed</label><output id="v-mouse" for="o-mouse"></output
-        ><input type="range" id="o-mouse" min="25" max="350" step="any" />
-      </div>
-      <div class="opt">
-        <label for="o-sound">Sound</label><output id="v-sound" for="o-sound"></output
-        ><input type="range" id="o-sound" min="0" max="100" step="5" />
+      <div class="pair even">
+        <div class="opt">
+          <label for="o-mouse">Mouse speed</label><output id="v-mouse" for="o-mouse"></output
+          ><input type="range" id="o-mouse" min="25" max="350" step="any" />
+        </div>
+        <div class="opt">
+          <label for="o-sound">Sound</label><output id="v-sound" for="o-sound"></output
+          ><input type="range" id="o-sound" min="0" max="100" step="5" />
+        </div>
       </div>
       <div>
         <h2>Speed and distance</h2>
@@ -1677,7 +1743,7 @@
           </p>
           <p>
             New here? Try the Practice tab first, turn on Easy contact in Settings, or press <kbd>L</kbd> in a match for
-            aids that show where to stand and when to let go.
+            aids that show where to stand and when to let go. Settings lets you pick which ones.
           </p>
         </details>
         <details name="guide">
@@ -1836,11 +1902,8 @@
       <div><kbd>- +</kbd><span>Mouse speed</span></div>
       <div><kbd>Q E</kbd><span>Set lower, higher</span></div>
       <div class="solo"><kbd>1 to 6</kbd><span>Drills, match</span></div>
-      <div class="solo"><kbd>T</kbd><span>Half speed</span></div>
       <div class="solo"><kbd>B</kbd><span>Watch demo</span></div>
-      <div><kbd>M</kbd><span>Timing bar</span></div>
-      <div><kbd>C</kbd><span>Ball and set paths</span></div>
-      <div><kbd>L</kbd><span id="laid">Spot and jump aids</span></div>
+      <div><kbd>L</kbd><span>Aids on, off (pick in Settings)</span></div>
       <div><kbd>G</kbd><span>Graphics: full, fast</span></div>
       <div><kbd>H</kbd><span>Hide controls</span></div>
       <div><kbd>Esc</kbd><span id="esclabel">Pause</span></div>
