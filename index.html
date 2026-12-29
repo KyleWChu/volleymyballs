@@ -16,8 +16,9 @@
   #plate { display: flex; align-items: center; gap: 12px; padding: 5px 16px; background: #14181ce0; border-radius: 9px; font-size: 16px; font-variant-numeric: tabular-nums }
   #plate b { font-size: 26px; line-height: 1; min-width: 44px; padding: 6px 4px; text-align: center; border-radius: 6px } #us { background: #a8271e } #them { background: #1d5fb8 }
   #plate i { width: 9px; height: 9px; border-radius: 50%; background: #f2b84b } #plate i[hidden] { display: block; visibility: hidden }
-  #spots { position: fixed; pointer-events: none; background: #14181cd9; border-radius: 6px } #spots[hidden] { display: none } #spots rect { fill: #ffffff14; stroke: #fff9; stroke-width: 1.5 } #spots path { stroke: #fff; stroke-width: 4 }
-  #spots circle { fill: #a8271e; stroke: #fff9; stroke-width: 1.5 } #spots text { fill: #fff; font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central } #spots .you circle { fill: #f2b84b; stroke: #fff; stroke-width: 2.5 } #spots .you text { fill: #1b1505; font-size: 12px } #spots.big { width: 156px; height: 151px } #spots .lib circle { fill: #e88a1a } #spots .lib text { fill: #1b1505 } #spots path.then { stroke: #f2b84b; stroke-width: 2.5 } #spots circle.then { fill: none; stroke: #f2b84b; stroke-width: 3; stroke-dasharray: 5 3 }
+  #spots { position: fixed; pointer-events: none; background: #14181cd9; border-radius: 6px; width: 146px } #spots[hidden], #landed:empty { display: none } #spots rect { fill: #ffffff14; stroke: #fff9; stroke-width: 1.5 } #spots .net { stroke: #fff; stroke-width: 4 } #spotmap { display: block; width: 100% } #landed { padding: 0 8px 7px; text-align: center; font-size: 13px; line-height: 1.25; font-weight: 600 }
+  #spots .shot path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round } #spots .shot .edge { stroke: #000c; stroke-width: 5 } #spots .shot .cross { stroke-width: 4 } #spots .shot .edge.cross { stroke-width: 8 } #spots .shot circle { fill: currentColor; stroke: #000c; stroke-width: 1.5 } #spots .won { color: #8fe3a5 } #spots .lost { color: #ff9a8a } #spots.live :is(.shot, #landed) { opacity: .5 }
+  #spots circle { fill: #a8271e; stroke: #fff9; stroke-width: 1.5 } #spots text { fill: #fff; font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central } #spots .you circle { fill: #f2b84b; stroke: #fff; stroke-width: 2.5 } #spots .you text { fill: #1b1505; font-size: 12px } #spots.big { width: 176px } #spots .lib circle { fill: #e88a1a } #spots .lib text { fill: #1b1505 } #spots path.then { stroke: #f2b84b; stroke-width: 2.5 } #spots circle.then { fill: none; stroke: #f2b84b; stroke-width: 3; stroke-dasharray: 5 3 }
   #say { position: fixed; bottom: 44px; width: 100%; text-align: center; font-size: 22px; font-weight: 650; pointer-events: none; text-shadow: 0 1px 5px #000, 0 0 2px #000 }
   #say.high { bottom: auto; top: 160px }
   #pointer { position: fixed; left: -20px; top: -20px; pointer-events: none } #pointer.off { display: none } #pointer path { fill: #f2b84b; stroke: #000; stroke-width: 1.5 }
@@ -50,7 +51,7 @@
   #seats span { display: block; font-size: 13px; font-weight: 400; opacity: .85 }
   #lobbyend { margin-top: auto; display: grid; gap: 8px } #begin { background: #f2b84b; color: #1b1505; font-size: 17px } #begin:hover { background: #ffc961 } #begin[hidden] { display: none } #pausenote:empty, #report[hidden] { display: none } #report { width: 100%; margin-top: 12px } #pausenote { white-space: pre-line } #pausenote { margin: -8px 0 16px }
   body.online .solo { display: none !important }
-  #home h2, #lobby h2 { font-size: 14px; font-weight: 600; margin-bottom: 6px } .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px }
+  #home h2, #lobby h2, #settings h2 { font-size: 14px; font-weight: 600; margin-bottom: 6px } .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px }
   #meter { position: fixed; top: calc(50% - 105px); left: 50%; display: flex; align-items: center; gap: 14px; pointer-events: none; transition: opacity .2s }
   .past { opacity: .8 } #meter.off, #power.off, #height.off, #cue.off, #radar.off { opacity: 0 }
   #radar { position: fixed; bottom: 48px; width: 160px; margin-left: -80px; text-align: center; pointer-events: none; font-size: 18px; text-shadow: 0 1px 5px #000 } #radar svg { display: block; margin: 0 auto 2px; fill: #0b0e11b0; stroke: #fff9; stroke-width: 2 }
@@ -86,12 +87,12 @@
   @media (max-height: 800px) { #keys { top: 76px } #keys div { padding: 1px 6px } #keys h3 { margin-top: 6px } }
   @media (max-height: 640px) { #keys { font-size: 12px; top: 70px } #keys div { padding: 0 6px } #keys h3 { margin-top: 4px } }
 </style>
-  <script type="module" crossorigin src="./assets/index-Bb39InuN.js"></script>
+  <script type="module" crossorigin src="./assets/index-DwVoZoTZ.js"></script>
 </head>
 <body>
 <div id="top"><div><div id="title"></div><div id="goal"></div></div><div id="score"></div></div>
 <div id="match" hidden><div id="plate"><i id="usdot"></i><span id="usname">You</span><b id="us">0</b><b id="them">0</b><span id="themname">CPU</span><i id="themdot"></i></div></div>
-<svg id="spots" hidden viewBox="0 0 120 116" width="120" height="116" role="img" aria-label="Your team's positions, net at the top"><rect x="6" y="6" width="108" height="108"/><path d="M0 6H120"/><g id="spotmarks"></g></svg>
+<div id="spots" hidden><svg id="spotmap" role="img" aria-label="The court from above"></svg><p id="landed"></p></div>
 <div id="say" role="status"></div><div id="pointer" class="off" aria-hidden="true"><svg viewBox="-20 -20 40 40" width="40" height="40"><path d="M16 0L-10 -12L-4 0L-10 12Z"/></svg></div>
 <div id="call" role="status"><div id="word"></div><div id="detail"></div></div>
 <div id="radar" class="off"><div id="rlast" hidden>Last spike</div><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle id="rreach" cx="60" cy="60" r="26"/><path d="M54 60h12M60 54v12"/><path id="rline"/><circle id="rghost" r="6"/><circle id="rball" r="7"/></svg><b id="rword"></b><div id="rhelp"></div></div>
@@ -130,12 +131,13 @@
   <p id="firstnote" hidden>Height and distance don't apply in first person.</p>
   <div class="opt"><label for="o-mouse">Mouse speed</label><output id="v-mouse" for="o-mouse"></output><input type="range" id="o-mouse" min="25" max="350" step="any"></div>
   <div class="opt"><label for="o-sound">Sound</label><output id="v-sound" for="o-sound"></output><input type="range" id="o-sound" min="0" max="100" step="5"></div>
+  <div><h2>Speed and distance</h2><div id="units" class="row" role="group" aria-label="Speed and distance"></div></div>
   <div class="row"><button id="defaults">Reset to normal</button><button id="settingsdone">Done</button></div>
 </section>
 <section id="guide" aria-label="How to play" hidden>
   <h1>How to play</h1>
   <div id="topics">
-  <details name="guide" open><summary>The basics</summary><p>Win points by landing the ball on the other side, or by making them lose it. First to 21, win by 2. Your team gets three touches, and nobody may touch it twice in a row. A block doesn't count as a touch.</p><p>Nearly everything works the same way: <b>look</b> where you want it to go, <b>hold</b> for power, <b>let go</b> on time.</p><p>New here? Try the practice drills on Home first, or press <kbd>L</kbd> in a match for aids that show where to stand and when to let go.</p></details>
+  <details name="guide" open><summary>The basics</summary><p>Win points by landing the ball on the other side, or by making them lose it. First to 21, win by 2. Your team gets three touches, and nobody may touch it twice in a row. A block doesn't count as a touch.</p><p>The map at the top left shows how each point ended: a dot where the ball was hit and a cross where it came down, green if you won the point.</p><p>Nearly everything works the same way: <b>look</b> where you want it to go, <b>hold</b> for power, <b>let go</b> on time.</p><p>New here? Try the practice drills on Home first, or press <kbd>L</kbd> in a match for aids that show where to stand and when to let go.</p></details>
   <details name="guide"><summary>Serve</summary><p>Hold <kbd>Left click</kbd> to build power, let go to hit. The very end of the bar goes out.</p><p>Before you start holding, you can walk along the line to pick your spot.</p></details>
   <details name="guide"><summary>Pass</summary><p>Get behind the ball and stop. Hold <kbd>Left click</kbd>, then let go just as the ball reaches your arms. Passing on the move is less accurate.</p><p>For a ball dropping out of reach, run at it while holding <kbd>Left click</kbd> to dive.</p></details>
   <details name="guide"><summary>Set</summary><p>Get under the ball, hold <kbd>F</kbd> or right click, pick a direction with <kbd>W A S D</kbd>, and let go as it reaches your hands. Forward and backward are easiest, sideways is harder.</p><p><kbd>Q</kbd> and <kbd>E</kbd> change how high you set. Higher gives your hitter more time, but the blockers too.</p></details>
@@ -145,7 +147,7 @@
   <details name="guide"><summary>Fake an attack <i>3v3 and up</i></summary><p>When the set is going to a teammate, run in as if it were yours. A blocker near you may follow. Then jump, and they'll jump with you, leaving your teammate a clearer shot.</p><p>It has to look real: sprint at the net as the ball is set. Fake too often and they stop believing you, until you attack for real.</p></details>
   <details name="guide"><summary>Read their tricks <i>3v3 and up</i></summary><p>On Normal and Hard, the CPU uses fast sets, back sets and fake attackers.</p><p>All of them need a good pass, so after a bad one, expect a plain high set. A setter arches their back just before setting behind them.</p></details>
   <details name="guide"><summary>Boost</summary><p>A well-timed pass makes the next set easier, and a well-timed set makes the spike easier. Do both and it stacks. Both teams get it.</p></details>
-  <details name="guide"><summary>Team sizes and positions</summary><p><b>2v2:</b> no rotation. You take turns serving.</p><p><b>3v3 to 5v5:</b> when your team wins the serve back, everyone moves one spot clockwise. The chart at the top left shows where you belong. Pick "Always setter" on Home to set every time.</p><p><b>6v6:</b> pick a position, and switch to its spot after the serve. Back-row players can't block, and can only spike if they jump from behind the 3 m line. The libero is there to pass and dig, and can't spike.</p></details>
+  <details name="guide"><summary>Team sizes and positions</summary><p><b>2v2:</b> no rotation. You take turns serving.</p><p><b>3v3 to 5v5:</b> when your team wins the serve back, everyone moves one spot clockwise. The map at the top left shows where you belong. Pick "Always setter" on Home to set every time.</p><p><b>6v6:</b> pick a position, and switch to its spot after the serve. Back-row players can't block, and can only spike if they jump from behind the 3 m (10 ft) line. The libero is there to pass and dig, and can't spike.</p></details>
   </div>
   <button id="guidedone">Done</button>
 </section>
