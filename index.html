@@ -501,8 +501,19 @@
         border-radius: 10px;
         padding: 20px 24px;
       }
+      /* Over a match it goes under the score, and never catches the mouse. */
+      body:not(.home) #results {
+        top: 76px;
+        width: min(560px, calc(100vw - 40px));
+        padding: 14px 18px;
+        background: #1a2025d9;
+        pointer-events: none;
+      }
+      #keys #statskey[hidden] {
+        display: none;
+      }
       @media (max-width: 1080px) {
-        #results {
+        body.home #results {
           display: none;
         }
       }
@@ -1707,7 +1718,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-EGxQpaW5.js"></script>
+    <script type="module" crossorigin src="./assets/index-B975MScy.js"></script>
   </head>
   <body>
     <div id="top">
@@ -2265,7 +2276,8 @@
       <div><kbd>Q E</kbd><span>Set lower, higher</span></div>
       <div class="solo"><kbd>1 to 6</kbd><span>Drills, match</span></div>
       <div class="solo"><kbd>B</kbd><span>Watch demo</span></div>
-      <div><kbd>L</kbd><span>Aids on, off (pick in Settings)</span></div>
+      <div id="statskey"><kbd>Tab</kbd><span>Match stats on, off</span></div>
+      <div><kbd>L</kbd><span>Aids on, off</span></div>
       <div><kbd>G</kbd><span>Graphics: full, fast</span></div>
       <div><kbd>H</kbd><span>Hide controls</span></div>
       <div><kbd>Esc</kbd><span id="esclabel">Pause</span></div>
