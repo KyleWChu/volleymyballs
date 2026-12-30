@@ -47,6 +47,74 @@
       #goal {
         opacity: 0.85;
       }
+      :is(#title, #goal, #colorkey) {
+        display: inline-block;
+      }
+      #title {
+        width: 100%;
+      }
+      #colorkey {
+        margin-left: 18px;
+        font-weight: 600;
+      }
+      #colorkey[hidden] {
+        display: none;
+      }
+      :is(#colorkey, #pages .colors) i {
+        display: inline-block;
+        width: 20px;
+        height: 5px;
+        margin: 0 7px 3px 0;
+        border-radius: 3px;
+        background: #fff;
+      }
+      #colorkey i.go {
+        margin-left: 12px;
+      }
+      :is(#colorkey, #pages .colors) .hold {
+        background: #ff9a1f;
+      }
+      :is(#colorkey, #pages .colors) .go {
+        background: #0fc24a;
+      }
+      #pages .colors {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 7px;
+        line-height: 1.4;
+        color: #d5dbdf;
+      }
+      #pages .colors li {
+        padding-left: 28px;
+        text-indent: -28px;
+      }
+      #pages .colors .gold {
+        background: #ffd67a;
+      }
+      #pages .colors .aim {
+        background: #2f62ff;
+      }
+      #pages .colors :is(.ring, .mark) {
+        width: 12px;
+        height: 12px;
+        margin: 0 11px -2px 4px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: none;
+        box-sizing: border-box;
+      }
+      #pages .colors .mark {
+        box-shadow: inset 0 0 0 2px #1a2025;
+        background: #fff;
+      }
+      #pages .colors .up {
+        border-color: #7fe39a;
+      }
+      #pages .colors .target {
+        border-color: #ff6a1a;
+      }
       #score {
         text-align: right;
         font-variant-numeric: tabular-nums;
@@ -447,6 +515,7 @@
           #call,
           #radar,
           #cue,
+          #press,
           #height,
           #power,
           #meter,
@@ -1244,6 +1313,53 @@
         stroke: #7fe39a;
         stroke-width: 4;
       }
+      #press {
+        position: fixed;
+        bottom: 190px;
+        width: 160px;
+        margin-left: -80px;
+        display: grid;
+        justify-items: center;
+        pointer-events: none;
+        text-shadow: 0 1px 5px #000;
+      }
+      #press.off {
+        visibility: hidden;
+      }
+      #press circle {
+        fill: #0b0e1180;
+        stroke: #fff;
+        stroke-width: 3;
+      }
+      #pressring {
+        fill: none !important;
+      }
+      #press.now {
+        color: #7fe39a;
+      }
+      #press.now circle {
+        stroke: #7fe39a;
+        fill: #7fe39a;
+      }
+      #replaytag {
+        position: fixed;
+        top: 22px;
+        right: 26px;
+        display: none;
+        align-items: baseline;
+        gap: 12px;
+        text-shadow: 0 1px 5px #000;
+      }
+      #replaytag b {
+        font-size: 24px;
+      }
+      body.replaying:not(.home, .setting) #replaytag {
+        display: flex;
+      }
+      body.replaying
+        :is(#spots, #say, #call, #radar, #cue, #press, #height, #power, #meter, #boost, #last, #foot, #keys, #pointer) {
+        visibility: hidden;
+      }
       #cuering {
         fill: none;
         stroke: #fff;
@@ -1591,13 +1707,14 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-0rIMZ6Hh.js"></script>
+    <script type="module" crossorigin src="./assets/index-EGxQpaW5.js"></script>
   </head>
   <body>
     <div id="top">
       <div>
         <div id="title"></div>
         <div id="goal"></div>
+        <div id="colorkey" hidden><i class="hold"></i>Hold <i class="go"></i>Let go</div>
       </div>
       <div id="score"></div>
     </div>
@@ -1638,6 +1755,13 @@
         <circle id="cuering" cx="60" cy="60" r="50" /></svg
       ><b id="cueword"></b>
     </div>
+    <div id="press" class="off">
+      <svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true">
+        <circle cx="38" cy="38" r="11" />
+        <circle id="pressring" cx="38" cy="38" r="36" /></svg
+      ><b id="pressword"></b>
+    </div>
+    <div id="replaytag"><b>Replay</b><span>Click to skip</span></div>
     <div id="height" class="off">
       <div id="hbar"><i id="hfill"></i></div>
       <div id="hread"><b id="hval"></b><span>set height</span></div>
@@ -1839,7 +1963,7 @@
         <h2 id="aidsfor"></h2>
         <div id="aids" role="group" aria-labelledby="aidsfor">
           <label
-            ><span>Timing bar<small>When to let go</small></span
+            ><span>Timing bar<small>When to let go; in drills, also when to hold</small></span
             ><input type="checkbox" role="switch" id="a-meter" /></label
           ><label
             ><span>Ball and set paths<small>Where the ball is going</small></span
@@ -1901,6 +2025,29 @@
             New here? Try the Practice tab first, turn on Easy contact in Settings, or press <kbd>L</kbd> in a match for
             aids that show where to stand and when to let go. Settings lets you pick which ones.
           </p>
+        </article>
+        <article data-topic="Lines and colors" data-films="pass set spike" hidden>
+          <h2>Lines and colors</h2>
+          <h3>The ball's path</h3>
+          <ul class="colors">
+            <li><i></i><b>White:</b> the ball's path. Navy on sand.</li>
+            <li><i class="hold"></i><b>Orange:</b> hold, from the ring. Drills only.</li>
+            <li><i class="go"></i><b>Green:</b> let go, before the green ring.</li>
+            <li><i class="gold"></i><b>Gold:</b> where your set will go.</li>
+          </ul>
+          <h3>On the court</h3>
+          <ul class="colors">
+            <li><i class="ring"></i><b>White ring:</b> stand here.</li>
+            <li><i class="ring up"></i><b>Green ring:</b> run in and jump here.</li>
+            <li><i class="aim"></i><b>Crosshair,</b> blue or yellow: where your shot will land.</li>
+          </ul>
+          <h3>In drills</h3>
+          <ul class="colors">
+            <li><i class="ring target"></i><b>Orange ring or hoop:</b> your target.</li>
+            <li><i class="mark"></i><b>White dot:</b> where the ball landed.</li>
+            <li><i class="ring"></i><b>White ring in the air:</b> what was scored.</li>
+          </ul>
+          <p><kbd>L</kbd> turns the path and where to stand on or off.</p>
         </article>
         <article data-topic="Rules" data-films="rally leave" hidden>
           <h2>The rules</h2>
@@ -1987,19 +2134,24 @@
             For a ball dropping out of reach, run at it while holding <kbd>Left click</kbd> to dive.
           </p>
         </article>
-        <article data-topic="Set" data-films="set" hidden>
+        <article data-topic="Set" data-films="set dump" hidden>
           <h2>Set</h2>
-          <p>
+          <p data-for="dump">
+            Holding <kbd>F</kbd> to set, press <kbd>Left click</kbd> too. The ball drops over the net instead of going
+            to your hitter. Hold longer to send it deeper, and use <kbd>A</kbd> or <kbd>D</kbd> to pick a side.
+          </p>
+          <p data-for="dump">It works best as a surprise. Do it often and they'll be waiting for it.</p>
+          <p data-for="set">
             Get under the ball, hold <kbd>F</kbd> or right click, pick a direction with <kbd>W A S D</kbd>, and let go
             as it reaches your hands. Forward and backward are easiest, sideways is harder.
           </p>
-          <p>
+          <p data-for="set">
             <kbd>Q</kbd> and <kbd>E</kbd> change how high you set. Higher gives your hitter more time, but the blockers
             too.
           </p>
         </article>
-        <article data-topic="Spike" data-films="spike tip" hidden>
-          <h2>Spike and tip</h2>
+        <article data-topic="Spike" data-films="spike tip roll" hidden>
+          <h2>Spike, tip and roll</h2>
           <p data-for="spike">
             Sprint in with <kbd>Shift</kbd>, since a faster run-up jumps higher. Press <kbd>Space</kbd> to jump, hold
             <kbd>Left click</kbd> for power, and let go as the ball comes down to your hand.
@@ -2007,6 +2159,10 @@
           <p data-for="tip">
             Use <kbd>F</kbd> instead for a tip: a soft ball over the block, or in front of defenders who are sitting
             back.
+          </p>
+          <p data-for="roll">
+            Changed your mind in the air? While holding <kbd>Left click</kbd>, press <kbd>F</kbd> as well. Your spike
+            turns into a slower ball that goes over the block and drops behind it.
           </p>
           <p data-for="spike">Defenders read where you're looking as you take off. Turn in the air to fool them.</p>
         </article>
@@ -2045,8 +2201,11 @@
           </p>
         </article>
         <article data-topic="CPU tricks" data-films="trick" hidden>
-          <h2>Read their tricks <i>3v3 and up</i></h2>
-          <p>On Normal and Hard, the CPU uses fast sets, back sets and fake attackers.</p>
+          <h2>Read their tricks</h2>
+          <p>
+            On Normal and Hard, the CPU's setter sometimes dumps the ball over instead of setting it. From 3v3 up they
+            also use fast sets, back sets and fake attackers.
+          </p>
           <p>
             All of them need a good pass, so after a bad one, expect a plain high set. A setter arches their back just
             before setting behind them.
@@ -2094,8 +2253,10 @@
         <div data-k="pass"><kbd>Left click</kbd><span>Pass; dive on the run; to dig, hold early, then WASD</span></div>
         <div data-k="set"><kbd>F</kbd><span>Set (or right click)</span></div>
         <div data-k="setdir"><kbd>F + WASD</kbd><span>Aim the set</span></div>
+        <div data-k="dump"><kbd>F + click</kbd><span>Dump it over</span></div>
         <h3>Air: hold, release</h3>
         <div data-k="spike"><kbd>Left click</kbd><span>Spike</span></div>
+        <div data-k="roll"><kbd>Click + F</kbd><span>Roll shot</span></div>
         <div data-k="tip"><kbd>F</kbd><span>Tip (or right click)</span></div>
       </div>
       <h3>Options</h3>
