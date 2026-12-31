@@ -639,12 +639,17 @@
         padding-inline: 2px;
         font-size: 14px;
       }
+      /* --gap may shrink on a full tab, but the title, tabs and Play stay put */
       #home {
-        gap: 22px;
+        --head: 22px;
+        --gap: 22px;
+        gap: var(--gap);
+      }
+      #home > #hometop {
+        margin-bottom: calc(var(--head) - var(--gap));
       }
       #home:has(#lengthrow:not([hidden])) {
-        gap: 16px;
-        padding-block: 18px;
+        --gap: 16px;
       }
       #matchmode:has(#lengthrow:not([hidden])) {
         gap: 14px;
@@ -845,8 +850,13 @@
         cursor: grabbing;
       }
       #home:has(#seasonmode:not([hidden])) {
-        gap: 13px;
-        padding-block: 16px;
+        --gap: 8px;
+      }
+      #home:has(#seasonmode:not([hidden])) #play {
+        margin-top: -2px;
+      }
+      #home #newseason h2 {
+        margin-bottom: 4px;
       }
       #newseason {
         display: grid;
@@ -874,7 +884,7 @@
       }
       #thisseason {
         display: grid;
-        gap: 12px;
+        gap: 8px;
       }
       #s-club {
         font-size: 22px;
@@ -895,7 +905,7 @@
       #s-next {
         display: grid;
         gap: 6px;
-        padding: 14px 16px;
+        padding: 11px 16px;
         background: #252d33;
         border-radius: 9px;
       }
@@ -1914,9 +1924,11 @@
         display: none;
       }
       @media (max-height: 640px) {
-        #home {
+        #home,
+        #home:has(.mode:not([hidden])) {
+          --head: 12px;
+          --gap: 12px;
           padding: 14px 24px;
-          gap: 12px;
         }
         .mode {
           gap: 12px;
