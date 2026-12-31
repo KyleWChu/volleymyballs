@@ -643,7 +643,24 @@
       #home {
         --head: 22px;
         --gap: 22px;
+        --side: 28px;
         gap: var(--gap);
+        padding-right: var(--side);
+      }
+      /* Room for the scroll bar is kept on every tab, so one that scrolls isn't narrower than the rest */
+      @supports selector(::-webkit-scrollbar) {
+        #home {
+          scrollbar-gutter: stable;
+          padding-right: calc(var(--side) - 10px);
+        }
+        #home::-webkit-scrollbar {
+          width: 10px;
+        }
+        #home::-webkit-scrollbar-thumb {
+          background: #56636d;
+          border: 2px solid #1a2025;
+          border-radius: 5px;
+        }
       }
       #home > #hometop {
         margin-bottom: calc(var(--head) - var(--gap));
@@ -1592,12 +1609,43 @@
         top: 22px;
         right: 26px;
         display: none;
-        align-items: baseline;
-        gap: 12px;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
         text-shadow: 0 1px 5px #000;
       }
       #replaytag b {
         font-size: 24px;
+      }
+      #replaytag span:empty {
+        display: none;
+      }
+      #emotes {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        z-index: 6;
+        width: 300px;
+        height: 300px;
+        margin: -150px;
+        border-radius: 50%;
+        background: #14181cc8;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #emotes.on {
+        visibility: visible;
+      }
+      #emotes span {
+        position: absolute;
+        padding: 5px 11px;
+        border-radius: 7px;
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
+      }
+      #emotes span.on {
+        color: #14181c;
+        background: #fff;
       }
       body.replaying:not(.home, .setting) #replaytag {
         display: flex;
@@ -1928,7 +1976,9 @@
         #home:has(.mode:not([hidden])) {
           --head: 12px;
           --gap: 12px;
-          padding: 14px 24px;
+          --side: 24px;
+          padding-block: 14px;
+          padding-left: 24px;
         }
         .mode {
           gap: 12px;
@@ -2018,7 +2068,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CaNotOz6.js"></script>
+    <script type="module" crossorigin src="./assets/index-CDX6DpLv.js"></script>
   </head>
   <body>
     <div id="top">
@@ -2072,7 +2122,8 @@
         <circle id="pressring" cx="38" cy="38" r="36" /></svg
       ><b id="pressword"></b>
     </div>
-    <div id="replaytag"><b>Replay</b><span>Click to skip</span></div>
+    <div id="replaytag"><b id="replaywhat">Replay</b><span id="replaywho"></span><span id="replaykeys"></span></div>
+    <div id="emotes" aria-hidden="true"></div>
     <div id="height" class="off">
       <div id="hbar"><i id="hfill"></i></div>
       <div id="hread"><b id="hval"></b><span>set height</span></div>
@@ -2687,6 +2738,7 @@
       </div>
       <h3>Options</h3>
       <div><kbd>V</kbd><span>Change view</span></div>
+      <div><kbd>T</kbd><span>Emote (hold to pick)</span></div>
       <div><kbd>- +</kbd><span>Mouse speed</span></div>
       <div><kbd>Q E</kbd><span>Set lower, higher</span></div>
       <div class="solo"><kbd>1 to 6</kbd><span>Drills, match</span></div>
