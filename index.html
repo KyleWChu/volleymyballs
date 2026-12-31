@@ -1596,6 +1596,69 @@
         :is(#spots, #say, #call, #radar, #cue, #press, #height, #power, #meter, #boost, #last, #foot, #keys, #pointer) {
         visibility: hidden;
       }
+      #reach {
+        position: fixed;
+        left: calc(50% + 260px);
+        bottom: 32px;
+        z-index: 5;
+        padding: 16px 22px;
+        transform: translateX(-50%);
+        text-align: center;
+        background: #14181cf0;
+        border-radius: 9px;
+        font-size: 14px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.15s;
+      }
+      body:has(:is(#contact, #contact2, #s-contact):hover, :is(#contact, #contact2, #s-contact) button:focus-visible)
+        #reach {
+        opacity: 1;
+        visibility: visible;
+      }
+      #reaches {
+        display: flex;
+        align-items: end;
+        justify-content: center;
+        gap: 26px;
+        margin-bottom: 12px;
+      }
+      #reaches > div {
+        display: grid;
+        justify-items: center;
+        min-width: 60px;
+        opacity: 0.6;
+      }
+      #reaches b {
+        margin-top: 6px;
+        font-size: 16px;
+      }
+      #reaches svg {
+        fill: #ffffff1c;
+        stroke: #fff9;
+        stroke-width: 2;
+      }
+      #reaches .clean {
+        fill: #5fd38a40;
+        stroke: #5fd38a;
+      }
+      body:has(:is(#contact, #contact2, #s-contact) [data-level='easy']:is(:hover, :focus-visible))
+        #reach
+        [data-level='easy'],
+      body:has(:is(#contact, #contact2, #s-contact) [data-level='medium']:is(:hover, :focus-visible))
+        #reach
+        [data-level='medium'],
+      body:has(:is(#contact, #contact2, #s-contact) [data-level='real']:is(:hover, :focus-visible))
+        #reach
+        [data-level='real'] {
+        opacity: 1;
+      }
+      @media (max-width: 1000px) {
+        #reach {
+          display: none;
+        }
+      }
       #cuering {
         fill: none;
         stroke: #fff;
@@ -1943,7 +2006,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-bbcQLt-A.js"></script>
+    <script type="module" crossorigin src="./assets/index-CaNotOz6.js"></script>
   </head>
   <body>
     <div id="top">
@@ -2023,6 +2086,11 @@
       <div id="llines"></div>
     </div>
     <div id="foot"></div>
+    <aside id="reach" aria-label="How much each contact helps">
+      <div id="reaches"></div>
+      <p>How far off the ball can be and still be bumped. Green is clean.</p>
+      <p>Easier contact also moves you the last step. Timing is no easier.</p>
+    </aside>
     <main id="home">
       <div id="hometop">
         <h1>Volley my balls</h1>
@@ -2445,11 +2513,16 @@
           </p>
           <p>Before serving you can walk along the line to pick your spot. Try all three in the Serve drill.</p>
         </article>
-        <article data-topic="Pass" data-films="pass dive leave" hidden>
+        <article data-topic="Pass" data-films="pass over dive leave" hidden>
           <h2>Pass</h2>
           <p data-for="pass">
             Get behind the ball and stop. Hold <kbd>Left click</kbd>, then let go just as the ball reaches your arms.
             Passing on the move is less accurate.
+          </p>
+          <p data-for="over">
+            Just need it over the net? While holding <kbd>Left click</kbd>, tap <kbd>C</kbd>. It goes over whichever way
+            you're looking: hold longer to send it deeper, and use <kbd>A</kbd> or <kbd>D</kbd> to pick a side. You
+            still have to let go on time. It works on digs and dives too, but gives them an easy ball.
           </p>
           <p data-for="leave">
             Serves can go out. When one is heading for a line, you'll hear "In or out?": let it go and it's your point
@@ -2590,7 +2663,8 @@
       <div class="served"><kbd>Space</kbd><span>Toss for a jump serve, then run in, jump and spike it</span></div>
       <div class="rallying">
         <h3>Ground: hold, release</h3>
-        <div data-k="pass"><kbd>Left click</kbd><span>Pass; dive on the run; to dig, hold early, then WASD</span></div>
+        <div data-k="pass"><kbd>Left click</kbd><span>Pass; run to dive; hold early to dig</span></div>
+        <div data-k="over"><kbd>Click + C</kbd><span>Bump it over the net</span></div>
         <div data-k="set"><kbd>F</kbd><span>Set (or right click)</span></div>
         <div data-k="setdir"><kbd>F + WASD</kbd><span>Aim the set</span></div>
         <div data-k="dump"><kbd>F + click</kbd><span>Dump it over</span></div>
