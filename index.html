@@ -727,11 +727,13 @@
       }
       #drills {
         display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
       }
       #drills button {
         text-align: left;
-        padding: 5px 14px;
+        align-content: start;
+        padding: 8px 12px;
         font-size: 16px;
       }
       #drills span {
@@ -1052,6 +1054,79 @@
       }
       #league #leaguebody h2 {
         margin: 12px 0 0;
+      }
+      /* Both semifinals on the left, with lines from the middle of each to the final. */
+      #leaguebody .bracket {
+        display: grid;
+        grid-template: 1fr 1fr / 1fr 28px 1fr;
+        row-gap: 14px;
+        padding: 0 8px 8px;
+        font-size: 14px;
+      }
+      .bracket section {
+        align-self: center;
+      }
+      .bracket section:last-child {
+        grid-area: 1 / 3 / 3 / 4;
+      }
+      .bracket > i {
+        grid-area: 1 / 2 / 3 / 3;
+        margin-block: 25%;
+        height: 50%;
+        align-self: center;
+        border: 2px solid #7d8a94;
+        border-left: 0;
+        width: 50%;
+        position: relative;
+      }
+      .bracket > i::after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: calc(50% - 1px);
+        width: 100%;
+        border-top: 2px solid #7d8a94;
+      }
+      .bracket h3 {
+        margin: 0 0 4px;
+        font-size: 13px;
+        font-weight: 500;
+        opacity: 0.85;
+      }
+      #league #leaguebody .bracket p {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        padding: 6px 8px;
+        background: #262f36;
+        opacity: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      #league .bracket p + p {
+        border-top: 1px solid #1a2025;
+      }
+      .bracket p span {
+        flex: 1;
+        padding-left: 22px;
+        text-indent: -22px; /* a long name's second line starts under its first, not under the dot */
+      }
+      .bracket p:not(:has(small)) span {
+        padding: 0;
+        text-indent: 0;
+      }
+      .bracket p b {
+        width: 18px;
+        text-align: right;
+        font-weight: inherit;
+      }
+      .bracket .out {
+        color: #a9b4bc;
+      }
+      #league #leaguebody .bracket .champions {
+        background: none;
+        color: #ffd67a;
+        font-weight: 650;
       }
       #leaguebody {
         flex: 1;
@@ -2082,7 +2157,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-BvMGvN_q.js"></script>
+    <script type="module" crossorigin src="./assets/index-B8B9NYE8.js"></script>
   </head>
   <body>
     <div id="top">
@@ -2664,6 +2739,12 @@
             Press nothing, or the wrong way, and you only control balls hit almost straight at you. You're slow while
             holding, so watch for tips. Nothing stops you digging a ball that was going out, either.
           </p>
+          <h3>Where to stand</h3>
+          <p>
+            Your blockers take one part of the court, so stand where they don't. <b>Line:</b> near the sideline the
+            attack comes from, about 5 m back. <b>Cross-court:</b> on the other side of the middle, a little deeper.
+            <b>Deep:</b> behind everyone, in the middle. The Defense drill puts a ring on your spot.
+          </p>
         </article>
         <article data-topic="Fakes" data-group="Tactics" data-films="fake" hidden>
           <h2>Fake an attack <i>3v3 and up</i></h2>
@@ -2702,7 +2783,8 @@
           </p>
           <p>
             Every other team has a star with bright hair, a specialty and a weakness. Read the hint before the match.
-            It's one way to beat them, but playing well works too.
+            It's one way to beat them, but playing well works too. In the playoffs, stars are a little better still at
+            what they're known for.
           </p>
           <p>
             Both teams have two subs. Their star rests for a stretch in the middle of each set, so make it count. Make
@@ -2756,7 +2838,7 @@
       <div><kbd>T</kbd><span>Emote (hold to pick)</span></div>
       <div><kbd>- +</kbd><span>Mouse speed</span></div>
       <div><kbd>Q E</kbd><span>Set lower, higher</span></div>
-      <div class="solo"><kbd>1 to 6</kbd><span>Drills, match</span></div>
+      <div class="solo"><kbd>1 to 7</kbd><span>Drills, match</span></div>
       <div class="solo"><kbd>B</kbd><span>Watch demo</span></div>
       <div id="statskey"><kbd>Tab</kbd><span>Match stats on, off</span></div>
       <div><kbd>L</kbd><span>Aids on, off</span></div>
