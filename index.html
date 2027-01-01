@@ -479,6 +479,15 @@
         text-align: left;
         white-space: pre;
       }
+      /* Shirt numbers line up on the right, like the other columns. */
+      .sheet th i {
+        display: inline-block;
+        min-width: 1.3em;
+        margin-right: 3px;
+        font-style: normal;
+        text-align: right;
+        opacity: 0.75;
+      }
       .sheet th[scope='rowgroup'] {
         font-weight: 700;
         border-left: 4px solid var(--us, #d8473c);
@@ -988,6 +997,10 @@
         color: #ffd67a;
         font-size: 14px;
       }
+      /* Two full team names and three sets side by side. */
+      #league {
+        width: min(640px, 100%);
+      }
       #league table {
         width: 100%;
         border-collapse: collapse;
@@ -1025,9 +1038,10 @@
       }
       #league .rounds table {
         table-layout: fixed;
+        font-size: 14px;
       }
       #league .rounds :is(th, td):last-child {
-        width: 34%;
+        width: 27%;
       }
       #league #leaguebody :is(p, h2) {
         padding-inline: 8px;
@@ -2068,7 +2082,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-y1SkJzNA.js"></script>
+    <script type="module" crossorigin src="./assets/index-CzS_IYsm.js"></script>
   </head>
   <body>
     <div id="top">
