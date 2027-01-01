@@ -386,7 +386,7 @@
       #seasons[hidden],
       #newseasons[hidden],
       #leadertabs[hidden],
-      :is(#newseason, #thisseason, #s-job, #openlooks)[hidden],
+      :is(#newseason, #thisseason, #s-job, #s-contactrow, #openlooks)[hidden],
       #opendecor[hidden],
       #player[hidden],
       .mode[hidden],
@@ -538,6 +538,10 @@
           display: none;
         }
       }
+      /* Panels opened from the lobby can be wider than it is. */
+      body.home.setting #results {
+        display: none;
+      }
       :is(body.home, body.setting)
         :is(
           #top,
@@ -674,10 +678,10 @@
       #home > #hometop {
         margin-bottom: calc(var(--head) - var(--gap));
       }
-      #home:has(#lengthrow:not([hidden])) {
+      #home:has(#matchmode:not([hidden])) {
         --gap: 16px;
       }
-      #matchmode:has(#lengthrow:not([hidden])) {
+      #matchmode:not([hidden]) {
         gap: 14px;
       }
       .mode {
@@ -877,10 +881,10 @@
       body.making canvas:first-of-type:active {
         cursor: grabbing;
       }
-      #home:has(#seasonmode:not([hidden])) {
+      #home:has(:is(#seasonmode, #coopmode):not([hidden])) {
         --gap: 8px;
       }
-      #home:has(#seasonmode:not([hidden])) #play {
+      #home:has(:is(#seasonmode, #coopmode):not([hidden])) #play {
         margin-top: -2px;
       }
       #home #newseason h2 {
@@ -937,7 +941,7 @@
         background: #252d33;
         border-radius: 9px;
       }
-      #home #s-next h2 {
+      :is(#home, #lobby) #s-next h2 {
         margin: 0;
         font-size: 20px;
         line-height: 1.25;
@@ -1413,6 +1417,7 @@
         text-transform: uppercase;
       }
       #netmsg:empty,
+      #coopmsg:empty,
       #lobbynote:empty {
         display: none;
       }
@@ -1420,8 +1425,115 @@
         margin-top: 8px;
       }
       #netmsg,
+      #coopmsg,
       #lobbynote {
         color: #ffd67a;
+      }
+      #kinds {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #kinds button {
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 18px;
+      }
+      #kinds span {
+        display: block;
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.35;
+      }
+      #coopmode {
+        gap: 8px;
+      }
+      #coophead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #home #coophead h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      #lobby.season {
+        gap: 10px;
+        padding-block: 16px;
+      }
+      .season #lobbysetup,
+      #lobby #openseasons {
+        display: none;
+      }
+      .season #seats .spot {
+        min-height: 46px;
+        padding-block: 3px;
+      }
+      #teamnotes p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      #teamnotes {
+        height: 26px; /* the same with and without news */
+        display: flex;
+        justify-content: space-between;
+      }
+      .season #seats:has(:nth-child(5)) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .season #seats:has(:nth-child(5)) .spot {
+        padding-inline: 9px;
+      }
+      /* The next match shares the screen with the team, so it's shorter than on Home. */
+      #lobby #s-next .mood {
+        display: none;
+      }
+      #lobby #s-next {
+        gap: 3px;
+        padding-block: 8px;
+      }
+      #lobby #s-next .star {
+        margin-top: 2px;
+      }
+      #lobby #s-record {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #lobby #thisseason {
+        gap: 8px 12px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+      #lobby #s-next {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+      #lobby #seasonlinks button {
+        min-height: 0;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      .season #mycontact {
+        display: grid;
+        grid-template-columns: auto 260px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .season #mycontact h2 {
+        margin: 0;
+      }
+      .season .pair:has(#mycontact) {
+        display: block;
+      }
+      .season #mycontact button {
+        padding-block: 5px;
+        min-height: 0;
+      }
+      #lobby:not(.season) #lobbyseason {
+        display: none;
       }
       #share {
         display: flex;
@@ -1489,7 +1601,6 @@
         display: none;
       }
       #seathint {
-        margin-top: 8px;
         font-size: 14px;
       }
       #seats span {
@@ -1498,27 +1609,30 @@
         font-weight: 400;
         opacity: 0.85;
       }
-      #lobby.six {
-        gap: 11px;
-        padding-block: 18px;
-      }
-      .six #seats .spot {
-        min-height: 50px;
-        padding-block: 5px;
-      }
-      #lobby.eight {
+      /* The same at every team size, with the list last, so changing the size moves nothing else (tools/check/steady.mjs). */
+      #lobby {
         gap: 9px;
         padding-block: 14px;
       }
-      .eight #seats {
-        gap: 5px 8px;
+      #lobby:not(.season) #seats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 16px; /* lined up with the settings above */
       }
-      .eight #seats .spot {
-        min-height: 44px;
+      #lobby:not(.season) #seats div .spot:not(:last-child) {
+        padding-right: 78px; /* the CPU's skill goes here */
+      }
+      #lobby:not(.season) #seats .spot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 34px;
         padding-block: 2px;
+        padding-inline: 10px;
+        white-space: nowrap;
       }
-      .six :is(#seathint, #lobbynote) {
-        margin-top: 5px;
+      #lobby:not(.season) #seats .spot span {
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       :is(#usname, #themname) {
         max-width: 240px;
@@ -2157,7 +2271,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-B8B9NYE8.js"></script>
+    <script type="module" crossorigin src="./assets/index-BwNgFzf0.js"></script>
   </head>
   <body>
     <div id="top">
@@ -2289,7 +2403,7 @@
             <div id="s-color" class="dots" role="group" aria-label="Team color"></div>
           </section>
           <section>
-            <h2>Team size</h2>
+            <h2 id="s-sizehead">Team size</h2>
             <div id="s-size" class="row seg" role="group" aria-label="Team size"></div>
           </section>
           <section>
@@ -2300,7 +2414,7 @@
             <h2>Your teammates</h2>
             <div id="s-mates" class="row seg" role="group" aria-label="Your teammates"></div>
           </section>
-          <section>
+          <section id="s-contactrow">
             <h2>Contact, for every match</h2>
             <div id="s-contact" class="row seg" role="group" aria-label="Contact, for every match"></div>
           </section>
@@ -2319,23 +2433,42 @@
       </div>
       <div id="practicemode" class="mode" hidden><div id="drills" role="group" aria-label="Drill"></div></div>
       <div id="onlinemode" class="mode" hidden>
-        <p>2v2 to 4v4 with friends. The CPU plays any empty spots.</p>
-        <section>
-          <h2><label for="name">Your name</label></h2>
-          <input id="name" maxlength="12" autocomplete="off" spellcheck="false" />
-        </section>
-        <button id="host">Host a game</button>
-        <section>
-          <h2><label for="code">Or join a friend's game</label></h2>
-          <div id="joinrow">
-            <input id="code" maxlength="80" placeholder="Code" autocomplete="off" spellcheck="false" /><button
-              id="join"
-            >
-              Join
-            </button>
+        <div id="onlinestart" class="mode">
+          <section>
+            <h2><label for="name">Your name</label></h2>
+            <input id="name" maxlength="12" autocomplete="off" spellcheck="false" />
+          </section>
+          <section>
+            <h2>Start a game</h2>
+            <div id="kinds">
+              <button id="host">
+                Quick play<span>One match, 2v2 to 6v6. Play with friends or against them.</span>
+              </button>
+              <button id="coopopen">
+                Season<span>You and up to 5 friends on one team, through the league and playoffs.</span>
+              </button>
+            </div>
+          </section>
+          <section>
+            <h2><label for="code">Or join a friend, in either one</label></h2>
+            <div id="joinrow">
+              <input id="code" maxlength="80" placeholder="Code" autocomplete="off" spellcheck="false" /><button
+                id="join"
+              >
+                Join
+              </button>
+            </div>
+          </section>
+          <p id="netmsg" role="status"></p>
+        </div>
+        <div id="coopmode" class="mode" hidden>
+          <div id="coophead">
+            <h2>Season with friends</h2>
+            <button id="coopback">Back</button>
           </div>
-        </section>
-        <p id="netmsg" role="status"></p>
+          <div id="coopsetup"></div>
+          <p id="coopmsg" role="status"></p>
+        </div>
       </div>
       <div class="also">
         <button id="openplayer">
@@ -2354,17 +2487,8 @@
         <h2>Friends can join with this code or link</h2>
         <div id="share"><b id="bigcode"></b><button id="copy">Copy link</button></div>
       </div>
-      <div>
-        <div id="teamhead">
-          <h2>Teams</h2>
-          <span><button id="shuffle">Shuffle teams</button> <button id="lobbyplayer">Your player</button></span>
-        </div>
-        <div id="seats"></div>
-        <p id="seathint"></p>
-        <p id="lobbynote" role="status"></p>
-      </div>
       <div class="pair even">
-        <div>
+        <div id="mycontact">
           <h2>Your contact</h2>
           <div id="contact2" class="row seg" role="group" aria-label="Your contact"></div>
         </div>
@@ -2373,7 +2497,7 @@
           <div id="locks" class="row seg"><button data-f="1">Everyone</button><button data-f="0">Only me</button></div>
         </div>
       </div>
-      <div class="pair even">
+      <div id="lobbysetup" class="pair even">
         <div>
           <h2>Team size</h2>
           <div id="teamsize" class="row seg"></div>
@@ -2383,6 +2507,18 @@
           <div id="cpus" class="row seg" role="group" aria-label="Skill of all CPU players"></div>
         </div>
       </div>
+      <div>
+        <div id="teamhead">
+          <h2 id="teamname">Teams</h2>
+          <span><button id="shuffle">Shuffle teams</button> <button id="lobbyplayer">Your player</button></span>
+        </div>
+        <div id="teamnotes">
+          <p id="seathint"></p>
+          <p id="lobbynote" role="status"></p>
+        </div>
+        <div id="seats"></div>
+      </div>
+      <div id="lobbyseason"></div>
       <div id="lobbyend">
         <p id="lobbywait"></p>
         <div><button id="leave">Leave</button><button id="begin">Start match</button></div>
@@ -2618,16 +2754,14 @@
           <h3>Back row</h3>
           <p>
             The three players at the back can't block, and can only spike a ball above the net if they jump from behind
-            the 3 m (10 ft) line. Landing past it is fine. Your line turns blue when that matters, and red if the ball
-            is yours and you're over it: bump it instead, or get back behind. On hard, CPU players attack from back
-            there too.
+            the 3 m (10 ft) line. Your line turns blue when that matters, and red if the ball is yours and you're over
+            it: bump it instead, or get back behind. Hard CPU players attack from there too.
           </p>
-          <h3>Their serve</h3>
-          <p>Nobody may block it, or spike it above the net from in front of the 3 m line.</p>
+          <p>Nobody may block a serve, or spike one above the net from in front of the line.</p>
           <h3>Libero</h3>
           <p>
-            Never spikes a ball above the net, and never blocks. If they set it with their hands from in front of the
-            line, nobody may spike that ball above the net either, so they bump it there.
+            Never spikes above the net or blocks. Nobody may spike their hand set from in front of the line above the
+            net either, so they bump it there.
           </p>
           <h3>Best of 3 sets</h3>
           <p>The longer match on Home. Sets go to 25, and the third to 15, always by 2.</p>
@@ -2789,6 +2923,17 @@
           <p>
             Both teams have two subs. Their star rests for a stretch in the middle of each set, so make it count. Make
             too many mistakes of your own and you sit out a few rallies, after a warning. That never happens on Easy.
+          </p>
+        </article>
+        <article data-topic="With friends" data-films="rally" hidden>
+          <h2>A season with friends</h2>
+          <p>
+            Pick Season in the Online tab, and send friends the code. You're all on one team, up to six of you in 6v6,
+            and everyone picks their own contact. CPU teammates fill the empty spots, and nobody has to sit out.
+          </p>
+          <p>
+            The season is saved on the host's computer, so the host has to be there to carry on. The code usually stays
+            the same. Friends can come and go, and keep their stats by using the same name.
           </p>
         </article>
       </div>
